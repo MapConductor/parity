@@ -13,7 +13,18 @@ at `parity/` and checks itself against it in CI.
   each platform. `ok` means it must be there; `pending` means it is not yet, with
   a note on where it is now and which step moves it.
 - `vectors/` — the behaviour: inputs and expected outputs for the shared
-  calculations, run by a small runner in each SDK's own test framework.
+  calculations, run by a small runner in each SDK's own test framework. Each
+  case names the function it exercises (`fn`); a runner has an adapter per
+  function, and lists the functions still `pending` on its platform (skipped and
+  reported, never silently). A runner reads `../parity/vectors` from its package
+  (the umbrella repository's submodule) and skips when there is none.
+
+  | Platform | Runner |
+  |---|---|
+  | android | `android-sdk-core/src/test/java/com/mapconductor/core/parity/ParityVectorsTest.kt` |
+  | ios | `ios-sdk-core/Tests/MapConductorCoreTests/ParityVectorsTests.swift` |
+  | js | `js-sdk-core/test/ParityVectors.test.mjs` |
+  | flutter | `flatter-sdk-core/test/parity_vectors_test.dart` |
 - `tools/check.mjs` — compares the manifest with an SDK's sources and fails when
   a part that is `ok` is gone, renamed, or not in the layer the manifest says.
 - `PLAN.md` — the plan and its progress (Japanese).

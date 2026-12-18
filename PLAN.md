@@ -64,7 +64,11 @@ android-sdk / ios-sdk / flutter-sdk / JS（js-sdk-core + React / Vue / Astro）�
         到達度（ok / 23）: Android 12・iOS 10・JS 11・Flutter 12。`tools/locate.mjs Name` で宣言の場所を探せる。
   - [ ] 0c. vectors v0: OwnedOverlays + syncXxxState、AddProgressTracker、吹き出し配置、attribution 解決。
         実行器を 4 言語分。
-  - [ ] 0d. 各 SDK の CI に組み込む（GitHub の parity リポジトリ作成はユーザー確認の後）。
+        - [x] attribution（7 ケース、`vectors/attribution.json`）。実行器: JS 5 通過 + 2 pending（resolveMapAttributions
+              が js に無い）、Android 7 通過（2026-12-19、手元）。Flutter は CI で、iOS は xcodebuild で確認中。
+  - [ ] 0d. 各 SDK の CI に組み込む。2026-12-19: MapConductor/parity を public で作成。umbrella 4 つに submodule +
+        `parity.yml`（manifest の検査）の PR: android-sdk#166・ios-sdk#61・react-sdk#131・flutter-sdk#1、いずれも CI 通過。
+        vuejs-sdk / astro は段 2 で。
 - [ ] 1. Android: MapViewBinder を core に。Longdo / MapTiler も Binder に乗せる。同一 id の扱いを「写す」へ。
        AddProgressTracker / InfoBubble 配置計算を core へ。
 - [ ] 2. JS: js-sdk-core に同じ名前・同じ形で（OwnedOverlays / syncXxxState / AddProgressTracker /

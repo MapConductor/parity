@@ -1,0 +1,113 @@
+{
+  "$comment": "resolveAttributionRules / resolveMapAttributions (manifest/overlay-pipeline.json). camera.visibleBounds null = no visible region yet (rules with bounds then test the camera position). Raster layers: only visible UrlTemplate sources whose zoom range holds the tile zoom contribute their rules. Tile zoom = floor(camera.zoom). Output: trimmed, non-empty, first occurrence kept, design rules before raster rules.",
+  "cases": [
+    {
+      "id": "zoom-is-floored",
+      "fn": "resolveAttributionRules",
+      "input": {
+        "camera": { "position": { "latitude": 35.0, "longitude": 139.0 }, "zoom": 7.9, "visibleBounds": null },
+        "rules": [
+          { "attribution": "from 8", "minZoom": 8 },
+          { "attribution": "up to 7", "maxZoom": 7 },
+          { "attribution": "always" }
+        ]
+      },
+      "expected": ["up to 7", "always"]
+    },
+    {
+      "id": "zoom-bounds-are-inclusive",
+      "fn": "resolveAttributionRules",
+      "input": {
+        "camera": { "position": { "latitude": 35.0, "longitude": 139.0 }, "zoom": 8.0, "visibleBounds": null },
+        "rules": [
+          { "attribution": "min 8", "minZoom": 8 },
+          { "attribution": "max 8", "maxZoom": 8 },
+          { "attribution": "8 to 8", "minZoom": 8, "maxZoom": 8 },
+          { "attribution": "max 7", "maxZoom": 7 },
+          { "attribution": "min 9", "minZoom": 9 }
+        ]
+      },
+      "expected": ["min 8", "max 8", "8 to 8"]
+    },
+    {
+      "id": "trimmed-empty-dropped-first-kept",
+      "fn": "resolveAttributionRules",
+      "input": {
+        "camera": { "position": { "latitude": 0.0, "longitude": 0.0 }, "zoom": 3.0, "visibleBounds": null },
+        "rules": [
+          { "attribution": "  B  " },
+          { "attribution": "   " },
+          { "attribution": "" },
+          { "attribution": "A" },
+          { "attribution": "B" },
+          { "attribution": "\tA\n" }
+        ]
+      },
+      "expected": ["B", "A"]
+    },
+    {
+      "id": "bounds-without-visible-region-use-camera-position",
+      "fn": "resolveAttributionRules",
+      "input": {
+        "camera": { "position": { "latitude": 35.68, "longitude": 139.76 }, "zoom": 10.0, "visibleBounds": null },
+        "rules": [
+          { "attribution": "japan", "bounds": { "southWest": { "latitude": 20.0, "longitude": 122.0 }, "northEast": { "latitude": 46.0, "longitude": 154.0 } } },
+          { "attribution": "europe", "bounds": { "southWest": { "latitude": 35.0, "longitude": -10.0 }, "northEast": { "latitude": 70.0, "longitude": 40.0 } } }
+        ]
+      },
+      "expected": ["japan"]
+    },
+    {
+      "id": "bounds-with-visible-region-use-intersection",
+      "fn": "resolveAttributionRules",
+      "input": {
+        "camera": {
+          "position": { "latitude": 10.0, "longitude": 10.0 },
+          "zoom": 4.0,
+          "visibleBounds": { "southWest": { "latitude": 0.0, "longitude": 0.0 }, "northEast": { "latitude": 20.0, "longitude": 20.0 } }
+        },
+        "rules": [
+          { "attribution": "overlaps the view", "bounds": { "southWest": { "latitude": 15.0, "longitude": 15.0 }, "northEast": { "latitude": 30.0, "longitude": 30.0 } } },
+          { "attribution": "outside the view", "bounds": { "southWest": { "latitude": 40.0, "longitude": 40.0 }, "northEast": { "latitude": 50.0, "longitude": 50.0 } } }
+        ]
+      },
+      "expected": ["overlaps the view"]
+    },
+    {
+      "id": "map-design-before-raster-and-deduplicated",
+      "fn": "resolveMapAttributions",
+      "input": {
+        "camera": { "position": { "latitude": 35.0, "longitude": 139.0 }, "zoom": 9.5, "visibleBounds": null },
+        "designRules": [
+          { "attribution": "OpenStreetMap" },
+          { "attribution": "Design detail", "minZoom": 12 }
+        ],
+        "rasterLayers": [
+          { "visible": true, "source": { "type": "UrlTemplate", "template": "https://a/{z}/{x}/{y}.png", "attributionRules": [ { "attribution": "GSI" }, { "attribution": "OpenStreetMap" } ] } },
+          { "visible": false, "source": { "type": "UrlTemplate", "template": "https://b/{z}/{x}/{y}.png", "attributionRules": [ { "attribution": "hidden layer" } ] } },
+          { "visible": true, "source": { "type": "UrlTemplate", "template": "https://c/{z}/{x}/{y}.png", "minZoom": 10, "attributionRules": [ { "attribution": "from zoom 10" } ] } },
+          { "visible": true, "source": { "type": "UrlTemplate", "template": "https://d/{z}/{x}/{y}.png", "maxZoom": 9, "attributionRules": [ { "attribution": "up to zoom 9" } ] } },
+          { "visible": true, "source": { "type": "TileJson", "url": "https://e/tiles.json" } }
+        ]
+      },
+      "expected": ["OpenStreetMap", "GSI", "up to zoom 9"]
+    },
+    {
+      "id": "raster-rules-apply-their-own-zoom-and-bounds",
+      "fn": "resolveMapAttributions",
+      "input": {
+        "camera": { "position": { "latitude": 35.68, "longitude": 139.76 }, "zoom": 6.2, "visibleBounds": null },
+        "designRules": [],
+        "rasterLayers": [
+          { "visible": true, "source": { "type": "UrlTemplate", "template": "https://g/{z}/{x}/{y}.png", "attributionRules": [
+            { "attribution": "GSI" },
+            { "attribution": "GEBCO", "minZoom": 5, "maxZoom": 8 },
+            { "attribution": "only at 9+", "minZoom": 9 },
+            { "attribution": "only in Europe", "bounds": { "southWest": { "latitude": 35.0, "longitude": -10.0 }, "northEast": { "latitude": 70.0, "longitude": 40.0 } } }
+          ] } }
+        ]
+      },
+      "expected": ["GSI", "GEBCO"]
+    }
+  ]
+}
