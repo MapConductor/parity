@@ -422,8 +422,8 @@
    "kind": "function",
    "summary": "Screen position of a bubble from marker point, icon size/anchor/infoAnchor, tail offset and bubble size.",
    "android": {
-    "status": "pending",
-    "note": "arithmetic inside InfoBubbleOverlay composable (step 1)"
+    "status": "ok",
+    "file": "android-sdk-core/src/main/java/com/mapconductor/core/info/InfoBubbleOffset.kt"
    },
    "ios": {
     "status": "pending",
