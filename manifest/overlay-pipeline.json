@@ -173,9 +173,8 @@
    "kind": "class",
    "summary": "onAddStart / onAddProgress / onAddEnd of a bulk overlay, from arrivals and tile activity.",
    "android": {
-    "status": "pending",
-    "file": "android-sdk-compose/src/main/java/com/mapconductor/compose/AddProgress.kt",
-    "note": "compose module; the class is already Compose-free (step 1)"
+    "status": "ok",
+    "file": "android-sdk-core/src/main/java/com/mapconductor/core/AddProgress.kt"
    },
    "ios": {
     "status": "ok",
