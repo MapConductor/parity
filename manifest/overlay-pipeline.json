@@ -1,0 +1,508 @@
+{
+ "$comment": "Structure of the overlay pipeline on every platform. Edit this first, then Android, then the others (PLAN.md). status ok = must exist at file, declare name (or the platform name), in the core layer. pending = not there yet; note says where and when. File paths are relative to the platform repository (android-sdk, ios-sdk, react-sdk, flutter-sdk).",
+ "units": [
+  {
+   "name": "OverlayCollector",
+   "layer": "core",
+   "kind": "class",
+   "summary": "One overlay kind's states on a map: membership flow + sampled in-place updates.",
+   "android": {
+    "status": "ok",
+    "file": "android-sdk-core/src/main/java/com/mapconductor/core/OverlayCollector.kt"
+   },
+   "ios": {
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorCore/overlay/OverlayCollector.swift"
+   },
+   "js": {
+    "status": "ok",
+    "file": "js-sdk-core/src/overlay/OverlayCollector.ts"
+   },
+   "flutter": {
+    "status": "ok",
+    "file": "flatter-sdk-core/lib/src/overlay_collector.dart"
+   }
+  },
+  {
+   "name": "MapOverlayRegistry",
+   "layer": "core",
+   "kind": "class",
+   "summary": "The overlays of a map, each rendering its collector into the controller.",
+   "android": {
+    "status": "ok",
+    "file": "android-sdk-core/src/main/java/com/mapconductor/core/map/MapViewState.kt",
+    "note": "declared inside MapViewState.kt; give it its own file"
+   },
+   "ios": {
+    "status": "pending",
+    "note": "iOS uses bindOverlayCollector(_:to:) instead of a registry (step 3)"
+   },
+   "js": {
+    "status": "ok",
+    "file": "js-sdk-core/src/map/MapOverlayRegistry.ts"
+   },
+   "flutter": {
+    "status": "ok",
+    "file": "flatter-sdk-core/lib/src/map/map_view_state.dart"
+   }
+  },
+  {
+   "name": "MapViewScope",
+   "layer": "core",
+   "kind": "class",
+   "summary": "One collector per overlay kind + buildRegistry(). Compose / SwiftUI / React / Vue / Astro / Flutter share it.",
+   "android": {
+    "status": "pending",
+    "file": "android-sdk-compose/src/main/java/com/mapconductor/compose/OverlayProvider.kt",
+    "note": "in the compose module; move the class to core (step 1)"
+   },
+   "ios": {
+    "status": "pending",
+    "file": "ios-sdk-core/Sources/MapConductorCore/overlay/MapOverlayScope.swift",
+    "name": "MapOverlayScope",
+    "note": "rename to MapViewScope, add buildRegistry (step 3)"
+   },
+   "js": {
+    "status": "pending",
+    "note": "three copies in js-sdk-react / js-sdk-vue / astro-sdk; move to js-sdk-core (step 2)"
+   },
+   "flutter": {
+    "status": "pending",
+    "file": "flatter-sdk-core/lib/src/map/map_view_scope.dart",
+    "note": "an interface of list-building methods, not collectors (step 4)"
+   }
+  },
+  {
+   "name": "OwnedOverlays",
+   "layer": "core",
+   "kind": "class",
+   "summary": "A bulk overlay (Markers(states) ...): keep the first object per id, copy later values into it, diff added/removed ids.",
+   "android": {
+    "status": "pending",
+    "note": "bulk composables replace the object (step 1, decision 3)"
+   },
+   "ios": {
+    "status": "pending",
+    "note": "collector replaces the object (step 3)"
+   },
+   "js": {
+    "status": "pending",
+    "note": "three identical copies in the UI layers (step 2)"
+   },
+   "flutter": {
+    "status": "pending",
+    "note": "last value wins (step 4)"
+   }
+  },
+  {
+   "name": "syncMarkerState",
+   "layer": "core",
+   "kind": "function",
+   "summary": "Copies a marker state's values into the stable one (OwnedOverlays).",
+   "android": {
+    "status": "pending"
+   },
+   "ios": {
+    "status": "pending"
+   },
+   "js": {
+    "status": "pending",
+    "note": "file-local in each UI layer"
+   },
+   "flutter": {
+    "status": "pending"
+   }
+  },
+  {
+   "name": "syncCircleState",
+   "layer": "core",
+   "kind": "function",
+   "summary": "As syncMarkerState, for circles.",
+   "android": {
+    "status": "pending"
+   },
+   "ios": {
+    "status": "pending"
+   },
+   "js": {
+    "status": "pending"
+   },
+   "flutter": {
+    "status": "pending"
+   }
+  },
+  {
+   "name": "syncPolylineState",
+   "layer": "core",
+   "kind": "function",
+   "summary": "As syncMarkerState, for polylines.",
+   "android": {
+    "status": "pending"
+   },
+   "ios": {
+    "status": "pending"
+   },
+   "js": {
+    "status": "pending"
+   },
+   "flutter": {
+    "status": "pending"
+   }
+  },
+  {
+   "name": "syncPolygonState",
+   "layer": "core",
+   "kind": "function",
+   "summary": "As syncMarkerState, for polygons (holes are not unioned here).",
+   "android": {
+    "status": "pending"
+   },
+   "ios": {
+    "status": "pending"
+   },
+   "js": {
+    "status": "pending"
+   },
+   "flutter": {
+    "status": "pending"
+   }
+  },
+  {
+   "name": "AddProgressTracker",
+   "layer": "core",
+   "kind": "class",
+   "summary": "onAddStart / onAddProgress / onAddEnd of a bulk overlay, from arrivals and tile activity.",
+   "android": {
+    "status": "pending",
+    "file": "android-sdk-compose/src/main/java/com/mapconductor/compose/AddProgress.kt",
+    "note": "compose module; the class is already Compose-free (step 1)"
+   },
+   "ios": {
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorCore/overlay/AddProgress.swift"
+   },
+   "js": {
+    "status": "pending",
+    "note": "three identical copies in the UI layers (step 2)"
+   },
+   "flutter": {
+    "status": "pending",
+    "note": "absent (step 4)"
+   }
+  },
+  {
+   "name": "OverlayAddedListeners",
+   "layer": "core",
+   "kind": "object",
+   "summary": "Global stream of overlay states the controllers have drawn (AddProgressTracker.arrived).",
+   "android": {
+    "status": "ok",
+    "file": "android-sdk-core/src/main/java/com/mapconductor/core/OverlayAddedTracker.kt"
+   },
+   "ios": {
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorCore/overlay/OverlayAddedTracker.swift"
+   },
+   "js": {
+    "status": "ok",
+    "file": "js-sdk-core/src/overlay/OverlayAdded.ts",
+    "name": "subscribeOverlaysAdded",
+    "reason": "a module function instead of a singleton object; same role"
+   },
+   "flutter": {
+    "status": "ok",
+    "file": "flatter-sdk-core/lib/src/overlay_added_tracker.dart"
+   }
+  },
+  {
+   "name": "MarkerAnimationOverlayEntry",
+   "layer": "core",
+   "kind": "class",
+   "summary": "One running Drop / Bounce drawn in screen space.",
+   "android": {
+    "status": "ok",
+    "file": "android-sdk-core/src/main/java/com/mapconductor/core/marker/MarkerAnimationOverlay.kt"
+   },
+   "ios": {
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorCore/marker/MarkerAnimationOverlayCoordinator.swift"
+   },
+   "js": {
+    "status": "ok",
+    "file": "js-sdk-core/src/marker/MarkerAnimationOverlay.ts"
+   },
+   "flutter": {
+    "status": "ok",
+    "file": "flatter-sdk-core/lib/src/marker/marker_animation_overlay.dart"
+   }
+  },
+  {
+   "name": "MarkerAnimationOverlayHost",
+   "layer": "core",
+   "kind": "interface",
+   "summary": "Where a controller hands animation entries.",
+   "android": {
+    "status": "ok",
+    "file": "android-sdk-core/src/main/java/com/mapconductor/core/marker/MarkerAnimationOverlay.kt"
+   },
+   "ios": {
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorCore/marker/MarkerAnimationOverlayCoordinator.swift"
+   },
+   "js": {
+    "status": "ok",
+    "file": "js-sdk-core/src/marker/MarkerAnimationOverlay.ts"
+   },
+   "flutter": {
+    "status": "ok",
+    "file": "flatter-sdk-core/lib/src/marker/marker_animation_overlay.dart"
+   }
+  },
+  {
+   "name": "MarkerAnimationStore",
+   "layer": "core",
+   "kind": "class",
+   "summary": "The running animation entries of a map (the screen layer draws them).",
+   "android": {
+    "status": "pending",
+    "note": "MapViewScope.markerAnimationFlow in compose (step 1)"
+   },
+   "ios": {
+    "status": "pending",
+    "note": "inside MarkerAnimationOverlayCoordinator (step 3)"
+   },
+   "js": {
+    "status": "pending",
+    "note": "three identical copies (step 2)"
+   },
+   "flutter": {
+    "status": "pending",
+    "note": "step 4"
+   }
+  },
+  {
+   "name": "resolveMapAttributions",
+   "layer": "core",
+   "kind": "function",
+   "summary": "The attribution strings to show: design rules + visible raster layers, for a camera.",
+   "android": {
+    "status": "ok",
+    "file": "android-sdk-core/src/main/java/com/mapconductor/core/map/AttributionRule.kt"
+   },
+   "ios": {
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorCore/map/AttributionRule.swift"
+   },
+   "js": {
+    "status": "pending",
+    "note": "split into resolveAttributionRules + resolveRasterAttributions and combined in each UI layer (step 2)"
+   },
+   "flutter": {
+    "status": "ok",
+    "file": "flatter-sdk-core/lib/src/map/attribution_rule.dart"
+   }
+  },
+  {
+   "name": "resolveAttributionRules",
+   "layer": "core",
+   "kind": "function",
+   "summary": "The design's attribution rules that apply to a camera.",
+   "android": {
+    "status": "ok",
+    "file": "android-sdk-core/src/main/java/com/mapconductor/core/map/AttributionRule.kt"
+   },
+   "ios": {
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorCore/map/AttributionRule.swift"
+   },
+   "js": {
+    "status": "ok",
+    "file": "js-sdk-core/src/map/AttributionRule.ts"
+   },
+   "flutter": {
+    "status": "ok",
+    "file": "flatter-sdk-core/lib/src/map/attribution_rule.dart"
+   }
+  },
+  {
+   "name": "unionHolesInPlace",
+   "layer": "core",
+   "kind": "function",
+   "summary": "Unions overlapping holes of a polygon state before its first add.",
+   "android": {
+    "status": "ok",
+    "file": "android-sdk-core/src/main/java/com/mapconductor/core/polygon/PolygonUnion.kt"
+   },
+   "ios": {
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorCore/polygon/PolygonUnion.swift"
+   },
+   "js": {
+    "status": "ok",
+    "file": "js-sdk-core/src/polygon/PolygonUnion.ts"
+   },
+   "flutter": {
+    "status": "ok",
+    "file": "flatter-sdk-core/lib/src/polygon/polygon_union.dart"
+   }
+  },
+  {
+   "name": "polygonOf",
+   "layer": "core",
+   "kind": "function",
+   "summary": "The polygon state a rectangle is drawn with.",
+   "android": {
+    "status": "ok",
+    "file": "android-sdk-core/src/main/java/com/mapconductor/core/rectangle/RectanglePolygon.kt"
+   },
+   "ios": {
+    "status": "pending",
+    "note": "RectangleState.polygon read in MapCollectionItems.swift (SwiftUI file) (step 3)"
+   },
+   "js": {
+    "status": "pending",
+    "note": "a local lambda in each UI layer (step 2)"
+   },
+   "flutter": {
+    "status": "ok",
+    "file": "flatter-sdk-core/lib/src/rectangle/rectangle_polygon.dart"
+   }
+  },
+  {
+   "name": "MarkerIconExtent",
+   "layer": "core",
+   "kind": "object",
+   "summary": "A marker icon's drawn size (bubble placement, hit tests).",
+   "android": {
+    "status": "ok",
+    "file": "android-sdk-core/src/main/java/com/mapconductor/core/marker/MarkerIconExtent.kt"
+   },
+   "ios": {
+    "status": "pending",
+    "note": "in MarkerHitTest.swift without this name (step 3)"
+   },
+   "js": {
+    "status": "ok",
+    "file": "js-sdk-core/src/marker/MarkerIconExtent.ts",
+    "name": "markerIconExtentPx",
+    "reason": "a function where Kotlin has an object with ratio/px; align in step 2"
+   },
+   "flutter": {
+    "status": "ok",
+    "file": "flatter-sdk-core/lib/src/marker/marker_icon_extent.dart"
+   }
+  },
+  {
+   "name": "InfoBubbleEntry",
+   "layer": "core",
+   "kind": "class",
+   "summary": "A bubble on a map: id, position provider, icon, tail offset, content handle.",
+   "android": {
+    "status": "pending",
+    "file": "android-sdk-compose/src/main/java/com/mapconductor/compose/info/InfoBubbleEntry.kt",
+    "note": "compose module (step 1)"
+   },
+   "ios": {
+    "status": "pending",
+    "note": "absent as a type; coordinator keeps its own (step 3)"
+   },
+   "js": {
+    "status": "ok",
+    "file": "js-sdk-core/src/info/InfoBubbleEntry.ts",
+    "note": "js-sdk-react / js-sdk-vue / astro-sdk still declare their own (step 2)"
+   },
+   "flutter": {
+    "status": "pending",
+    "note": "step 4"
+   }
+  },
+  {
+   "name": "infoBubbleOffset",
+   "layer": "core",
+   "kind": "function",
+   "summary": "Screen position of a bubble from marker point, icon size/anchor/infoAnchor, tail offset and bubble size.",
+   "android": {
+    "status": "pending",
+    "note": "arithmetic inside InfoBubbleOverlay composable (step 1)"
+   },
+   "ios": {
+    "status": "pending",
+    "note": "inside InfoBubbleOverlayCoordinator (step 3)"
+   },
+   "js": {
+    "status": "pending",
+    "note": "inside each UI layer (step 2)"
+   },
+   "flutter": {
+    "status": "pending",
+    "note": "in examples-app (step 4)"
+   }
+  },
+  {
+   "name": "ScreenProjectionRequirement",
+   "layer": "core",
+   "kind": "object",
+   "summary": "Whether a provider can project synchronously (bubbles, animation layer).",
+   "android": {
+    "status": "ok",
+    "file": "android-sdk-core/src/main/java/com/mapconductor/core/map/ScreenProjectionRequirement.kt"
+   },
+   "ios": {
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorCore/map/ScreenProjectionRequirement.swift"
+   },
+   "js": {
+    "status": "ok",
+    "file": "js-sdk-core/src/map/ScreenProjectionRequirement.ts"
+   },
+   "flutter": {
+    "status": "ok",
+    "file": "flatter-sdk-core/lib/src/map/screen_projection_requirement.dart"
+   }
+  },
+  {
+   "name": "MarkerRenderingSupportKey",
+   "layer": "core",
+   "kind": "const",
+   "summary": "Service key under which a map exposes marker rendering to extensions.",
+   "android": {
+    "status": "ok",
+    "file": "android-sdk-core/src/main/java/com/mapconductor/core/marker/MarkerRenderingSupport.kt"
+   },
+   "ios": {
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorCore/marker/MarkerRenderingSupport.swift"
+   },
+   "js": {
+    "status": "ok",
+    "file": "js-sdk-core/src/marker/MarkerRenderingSupport.ts"
+   },
+   "flutter": {
+    "status": "ok",
+    "file": "flatter-sdk-core/lib/src/marker/marker_rendering_support.dart"
+   }
+  },
+  {
+   "name": "MapViewBinder",
+   "layer": "core",
+   "kind": "class",
+   "summary": "Everything a map view does once its controller exists, UI-free: controller on the state, camera to state, overlay rendering, update handlers, UI settings, restriction, marker rendering support, map loaded. Every provider View on every platform calls it.",
+   "android": {
+    "status": "pending",
+    "note": "new; extracted from compose MapViewBase (step 1)"
+   },
+   "ios": {
+    "status": "pending",
+    "note": "new; replaces the wiring in each *MapHost (step 3)"
+   },
+   "js": {
+    "status": "pending",
+    "note": "new; replaces the wiring in each provider View x 3 frameworks (step 2)"
+   },
+   "flutter": {
+    "status": "pending",
+    "note": "new (step 4)"
+   }
+  }
+ ]
+}

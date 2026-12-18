@@ -1,0 +1,86 @@
+# MapConductor 構造統一の計画（parity）
+
+2026-12-19 にユーザーと合意。数セッションにまたがるので、ここを正とする。進めたら「進捗」を更新する。
+
+## 目的
+
+android-sdk / ios-sdk / flutter-sdk / JS（js-sdk-core + React / Vue / Astro）を、**同じ層・同じ部品名・同じ置き場所・
+同じ挙動**にする。プロジェクトはユーザー 1 人で保守しているので、1 か所を読めば他も読めることを局所的な最適化より
+優先する。
+
+過去にも Android に足並みを揃える作業を何度かしたが、そのたびにまたずれた。**揃える作業より先に、ずれたら機械的に
+落ちる仕組みを置く**。この計画の段 0 はそのため。
+
+## 決めたこと（2026-12-19）
+
+1. **基準は Android の層構造**。
+   ```
+   core（UI 非依存）    state・コレクタ・オーバーレイ・追加進捗・attribution 解決・穴の統合・
+                       吹き出し配置の計算・アニメ計算・MapViewScope・MapViewBinder（新設）
+   UI 層               Compose / SwiftUI / React / Vue / Astro / Flutter widget（部品と描画だけ）
+   provider driver     *-for-* のコントローラ（UI 非依存）
+   provider View       各 UI 層向けの薄い包み（MapViewBinder を呼ぶだけ）
+   ```
+2. **MapViewBinder を core に新設**。Android の MapViewBase から UI に関係しない接続（コントローラの接続、
+   カメラ → state、オーバーレイの描画購読、更新ハンドラ hasX/updateX、UI 設定、カメラ制限、
+   MarkerRenderingSupport の登録、map loaded）を抜き出す。全プラットフォームの全 provider View がこれを呼ぶ。
+3. **一括オーバーレイの同一 id は「最初のオブジェクトを残して新しい値を写す」に統一**（JS の
+   OwnedOverlays + syncXxxState）。Android / iOS の「差し替え」、Flutter の「最後が勝つ」を改める。
+   アプリから見える挙動の変更（後から渡したオブジェクトへの変更は地図に届かない。値は届く）。
+4. **公開 API の変更を受け入れる**: iOS の MapConductorCore を UI 非依存部分と SwiftUI 層に分ける（旧 import は
+   再公開で当面通す）、react-for-* / vue-for-* / astro-for-* の View を Binder 呼び出しに薄くする
+   （react-for-* の凍結はこの作業に限り解除）。
+5. **順番**: 段 0（門番）→ 段 1 Android → 段 2 JS → 段 3 iOS → 段 4 Flutter。
+
+## ずれを止める仕組み（段 0）
+
+このリポジトリ（parity）を各 SDK リポジトリに submodule `parity/` として入れ、各 CI から使う。
+
+1. **manifest（構造の正本）** `manifest/*.json`
+   - 部品ごとに正式名・層・各プラットフォームでの名前と置き場所（ファイル）を書く。
+   - 言語の都合の差（Dart の snake_case ファイル名、Swift の型名衝突回避など）は `alias` と `reason` で明示した
+     ものだけ許す。
+   - 未対応は `status: "pending"` + `until`（期限）+ `note`。期限切れの pending は失敗扱い。
+2. **vectors（挙動の正本）** `vectors/*.json`
+   - 純粋な計算（一括オーバーレイの差分と同期、追加進捗の時系列、吹き出し配置、attribution 解決、穴の統合、
+     カメラ制限の解決など）を入力と期待値の組で書く。
+   - 各プラットフォームに小さな実行器を置き、同じ JSON を各言語のテストランナーで流す。
+3. **check**（`tools/check.mjs`）: manifest を各 SDK のソースと突き合わせ、名前・置き場所・層を確かめる。
+   公開 API の書き出し（Android apiDump / iOS api-surface / JS api-surface）も読み、manifest に無い公開型が
+   増えたら警告する（増やすなら manifest に書くか、内部にする）。
+4. **手順**: core / UI 層の部品を変えるときは「manifest と vectors を先に直す → Android → 他」。
+   追いつくまでの間は pending と期限で表に見える。
+
+## 段
+
+- [ ] 0. 門番
+  - [x] 0a. 4 プラットフォームの公開型を突き合わせる抽出器（`tools/extract.mjs`、`tools/matrix.mjs`）。
+        基準値（2026-12-19）: 型名 618、4 プラットフォームすべてにある 74、JS のみ 154、Flutter のみ 130、
+        iOS のみ 82、Android のみ 3（Flutter が Android をファイル単位で移植しているため）。粗い数字
+        （Flutter は内部型も数える、名前違いの同一物を別に数える）。
+  - [x] 0b. manifest v0（2026-12-19）: `manifest/overlay-pipeline.json`、オーバーレイの処理の流れ 23 部品。
+        `tools/check.mjs` が ok の部品について「ファイルがある・その名前が宣言されている・core 層にある」を確かめ、
+        崩れたら exit 1（ファイル消失・層違い・名前違いの 3 種を意図的に壊して検出を確認済み）。`--table` で表。
+        到達度（ok / 23）: Android 12・iOS 10・JS 11・Flutter 12。`tools/locate.mjs Name` で宣言の場所を探せる。
+  - [ ] 0c. vectors v0: OwnedOverlays + syncXxxState、AddProgressTracker、吹き出し配置、attribution 解決。
+        実行器を 4 言語分。
+  - [ ] 0d. 各 SDK の CI に組み込む（GitHub の parity リポジトリ作成はユーザー確認の後）。
+- [ ] 1. Android: MapViewBinder を core に。Longdo / MapTiler も Binder に乗せる。同一 id の扱いを「写す」へ。
+       AddProgressTracker / InfoBubble 配置計算を core へ。
+- [ ] 2. JS: js-sdk-core に同じ名前・同じ形で（OwnedOverlays / syncXxxState / AddProgressTracker /
+       MarkerAnimationStore / MapViewScope / infoBubbleStyles / boundsRing / 配置計算 / attribution 解決 /
+       MapViewBinder）。js-sdk-react / js-sdk-vue / astro-sdk と provider View を薄くする。
+- [ ] 3. iOS: MapConductorCore を分ける。各 *MapHost の接続を Binder へ。スコープを通すオーバーレイの種類を
+       全 provider で揃える（いま MapLibre はマーカーと地表画像を通していない）。
+- [ ] 4. Flutter: 同じ構造で欠けを埋める（追加進捗、attribution 表示、吹き出し配置を SDK へ、同一 id の扱い）。
+
+## 調査結果（2026-12-19）
+
+| 役割 | Android | JS | iOS | Flutter |
+|---|---|---|---|---|
+| UI 非依存の core | android-sdk-core | js-sdk-core | MapConductorCore に SwiftUI が混在（10 ファイル） | Android core の Dart 移植 |
+| UI 層 | android-sdk-compose 1 つ | React / Vue / Astro で 3 重 | core に同居 | 一部。吹き出し配置は example 側 |
+| 地図との接続 | MapViewBase 1 か所（Longdo / MapTiler は自前） | 15 provider × 3 系統の View | 各 *MapHost（490〜990 行） | provider 2 つで別々 |
+| 追加進捗 | compose 層 | UI 層に 3 重 | core | 無い |
+| attribution の表示 | あり | 3 重 | あり | 規則の解決だけ |
+| 同一 id | 差し替え | 最初を残して写す | 差し替え | 最後が勝つ |
