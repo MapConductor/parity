@@ -14,10 +14,17 @@ at `parity/` and checks itself against it in CI.
   a note on where it is now and which step moves it.
 - `vectors/` — the behaviour: inputs and expected outputs for the shared
   calculations, run by a small runner in each SDK's own test framework. Each
-  case names the function it exercises (`fn`); a runner has an adapter per
-  function, and lists the functions still `pending` on its platform (skipped and
-  reported, never silently). A runner reads `../parity/vectors` from its package
-  (the umbrella repository's submodule) and skips when there is none.
+  case names the manifest unit it exercises (`fn`). A runner reads the manifest:
+  a case whose unit is `pending` on its platform, or `"behaviour": "pending"`
+  (in place, but not giving these results yet), is skipped and reported; any
+  other case must pass, and a missing adapter fails. So adding vectors never
+  breaks a platform that has not got there, and a unit turned `ok` makes its
+  vectors required. A runner reads `../parity` from its package (the umbrella
+  repository's submodule) and skips everything when there is none.
+
+  `vectors/drafts/` holds cases without `expected`; `tools/fill-expected.mjs`
+  computes `expected` by running the JS implementations ported from Android.
+  Android is the reference: check new expectations against Android's runner.
 
   | Platform | Runner |
   |---|---|

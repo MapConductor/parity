@@ -1,0 +1,368 @@
+{
+ "$comment": "OwnedOverlays: the bulk overlays (Markers(states), Circles, Polylines, Polygons, Rectangles) on every platform (PLAN.md decision 3). Each step hands the whole list. An id seen before keeps the FIRST object handed with it; a later object with that id has its values copied into the first one (syncXxxState) and is not registered itself. Ids no longer in the list leave. `clear` removes only this set's ids. Expected after each step: the objects added and the ids removed by that step, and what the map's collector holds (id -> the registered object, and that object's value). States are { ref, id, value }: ref names an object (two refs may share an id), value stands for every property syncXxxState copies.",
+ "cases": [
+  {
+   "id": "first-list-adds-everything",
+   "fn": "OwnedOverlays",
+   "input": {
+    "steps": [
+     {
+      "set": [
+       {
+        "ref": "a1",
+        "id": "a",
+        "value": 1
+       },
+       {
+        "ref": "b1",
+        "id": "b",
+        "value": 2
+       }
+      ]
+     }
+    ]
+   },
+   "expected": [
+    {
+     "added": [
+      "a1",
+      "b1"
+     ],
+     "removedIds": [],
+     "holds": {
+      "a": {
+       "ref": "a1",
+       "value": 1
+      },
+      "b": {
+       "ref": "b1",
+       "value": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "a-new-object-with-the-same-id-is-copied-into-the-first",
+   "fn": "OwnedOverlays",
+   "input": {
+    "steps": [
+     {
+      "set": [
+       {
+        "ref": "a1",
+        "id": "a",
+        "value": 1
+       },
+       {
+        "ref": "b1",
+        "id": "b",
+        "value": 2
+       }
+      ]
+     },
+     {
+      "set": [
+       {
+        "ref": "a2",
+        "id": "a",
+        "value": 10
+       },
+       {
+        "ref": "b1",
+        "id": "b",
+        "value": 2
+       }
+      ]
+     }
+    ]
+   },
+   "expected": [
+    {
+     "added": [
+      "a1",
+      "b1"
+     ],
+     "removedIds": [],
+     "holds": {
+      "a": {
+       "ref": "a1",
+       "value": 1
+      },
+      "b": {
+       "ref": "b1",
+       "value": 2
+      }
+     }
+    },
+    {
+     "added": [],
+     "removedIds": [],
+     "holds": {
+      "a": {
+       "ref": "a1",
+       "value": 10
+      },
+      "b": {
+       "ref": "b1",
+       "value": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ids-that-leave-are-removed-and-new-ones-added",
+   "fn": "OwnedOverlays",
+   "input": {
+    "steps": [
+     {
+      "set": [
+       {
+        "ref": "a1",
+        "id": "a",
+        "value": 1
+       },
+       {
+        "ref": "b1",
+        "id": "b",
+        "value": 2
+       }
+      ]
+     },
+     {
+      "set": [
+       {
+        "ref": "b2",
+        "id": "b",
+        "value": 3
+       },
+       {
+        "ref": "c1",
+        "id": "c",
+        "value": 4
+       }
+      ]
+     }
+    ]
+   },
+   "expected": [
+    {
+     "added": [
+      "a1",
+      "b1"
+     ],
+     "removedIds": [],
+     "holds": {
+      "a": {
+       "ref": "a1",
+       "value": 1
+      },
+      "b": {
+       "ref": "b1",
+       "value": 2
+      }
+     }
+    },
+    {
+     "added": [
+      "c1"
+     ],
+     "removedIds": [
+      "a"
+     ],
+     "holds": {
+      "b": {
+       "ref": "b1",
+       "value": 3
+      },
+      "c": {
+       "ref": "c1",
+       "value": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "an-id-that-left-and-came-back-is-a-new-object",
+   "fn": "OwnedOverlays",
+   "input": {
+    "steps": [
+     {
+      "set": [
+       {
+        "ref": "a1",
+        "id": "a",
+        "value": 1
+       }
+      ]
+     },
+     {
+      "set": []
+     },
+     {
+      "set": [
+       {
+        "ref": "a2",
+        "id": "a",
+        "value": 5
+       }
+      ]
+     }
+    ]
+   },
+   "expected": [
+    {
+     "added": [
+      "a1"
+     ],
+     "removedIds": [],
+     "holds": {
+      "a": {
+       "ref": "a1",
+       "value": 1
+      }
+     }
+    },
+    {
+     "added": [],
+     "removedIds": [
+      "a"
+     ],
+     "holds": {}
+    },
+    {
+     "added": [
+      "a2"
+     ],
+     "removedIds": [],
+     "holds": {
+      "a": {
+       "ref": "a2",
+       "value": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "the-same-list-again-changes-nothing",
+   "fn": "OwnedOverlays",
+   "input": {
+    "steps": [
+     {
+      "set": [
+       {
+        "ref": "a1",
+        "id": "a",
+        "value": 1
+       }
+      ]
+     },
+     {
+      "set": [
+       {
+        "ref": "a1",
+        "id": "a",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   },
+   "expected": [
+    {
+     "added": [
+      "a1"
+     ],
+     "removedIds": [],
+     "holds": {
+      "a": {
+       "ref": "a1",
+       "value": 1
+      }
+     }
+    },
+    {
+     "added": [],
+     "removedIds": [],
+     "holds": {
+      "a": {
+       "ref": "a1",
+       "value": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "clear-removes-only-this-sets-ids",
+   "fn": "OwnedOverlays",
+   "input": {
+    "others": [
+     {
+      "ref": "x1",
+      "id": "x",
+      "value": 9
+     }
+    ],
+    "steps": [
+     {
+      "set": [
+       {
+        "ref": "a1",
+        "id": "a",
+        "value": 1
+       },
+       {
+        "ref": "b1",
+        "id": "b",
+        "value": 2
+       }
+      ]
+     },
+     {
+      "clear": true
+     }
+    ]
+   },
+   "expected": [
+    {
+     "added": [
+      "a1",
+      "b1"
+     ],
+     "removedIds": [],
+     "holds": {
+      "a": {
+       "ref": "a1",
+       "value": 1
+      },
+      "b": {
+       "ref": "b1",
+       "value": 2
+      },
+      "x": {
+       "ref": "x1",
+       "value": 9
+      }
+     }
+    },
+    {
+     "added": [],
+     "removedIds": [
+      "a",
+      "b"
+     ],
+     "holds": {
+      "x": {
+       "ref": "x1",
+       "value": 9
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

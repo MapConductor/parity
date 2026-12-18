@@ -1,5 +1,5 @@
 {
- "$comment": "Structure of the overlay pipeline on every platform. Edit this first, then Android, then the others (PLAN.md). status ok = must exist at file, declare name (or the platform name), in the core layer. pending = not there yet; note says where and when. File paths are relative to the platform repository (android-sdk, ios-sdk, react-sdk, flutter-sdk).",
+ "$comment": "Structure of the overlay pipeline on every platform. Edit this first, then Android, then the others (PLAN.md). status ok = must exist at file, declare name (or the platform name), in the core layer. pending = not there yet; note says where and when. File paths are relative to the platform repository (android-sdk, ios-sdk, react-sdk, flutter-sdk). A platform entry may also say \"behaviour\": \"pending\" (+ \"behaviourNote\"): the part is in place but does not yet give the results of vectors/ for its unit; the runners skip those cases (and report them). A vector case's \"fn\" is a unit name here.",
  "units": [
   {
    "name": "OverlayCollector",

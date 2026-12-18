@@ -69,7 +69,11 @@ android-sdk / ios-sdk / flutter-sdk / JS（js-sdk-core + React / Vue / Astro）�
               JS 5 通過 + 2 pending（resolveMapAttributions が js-sdk-core に無い）。実行器の PR:
               android-sdk-core#68・ios-sdk-core#63・js-sdk-core#67（Flutter は flutter-sdk#1 に同梱）。
               見つけた構造のずれ: iOS の resolveMapAttributions だけ SwiftUI の RasterLayer を受け取る（manifest に記録）。
-        - [ ] OwnedOverlays + syncXxxState、AddProgressTracker、吹き出し配置（infoBubbleOffset）。
+        - [x] OwnedOverlays（6）・AddProgressTracker（9）・infoBubbleOffset（4）の vectors（2026-12-19）。期待値は
+              `tools/fill-expected.mjs` が Android の移植である JS 実装を走らせて出した（時計は 10000 ms 始まり）。
+              Android 本体での照合は段 1（AddProgressTracker / 配置計算を core へ移したとき、Android の実行器で）。
+              見つけた小さなずれ: JS の AddProgressTracker は lastProgressAt を 0 で始める（Android は -inf）。段 2 で直す。
+        - [ ] 実行器を manifest を読む形に（pending / behaviour pending の部品のケースは飛ばす。ok なら必須）。
   - [ ] 0d. 各 SDK の CI に組み込む。2026-12-19: MapConductor/parity を public で作成。umbrella 4 つに submodule +
         `parity.yml`（manifest の検査）の PR: android-sdk#166・ios-sdk#61・react-sdk#131・flutter-sdk#1、いずれも CI 通過。
         flutter-sdk#1 は vectors の実行も含む（Flutter は core が同じリポジトリにあるため）。vuejs-sdk / astro は段 2 で。

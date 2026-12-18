@@ -1,0 +1,13 @@
+{
+  "$comment": "infoBubbleOffset: the top-left of a bubble on screen. position = the marker's point on screen; iconSize = the drawn icon; iconAnchor = where on the icon the map point is (0..1); infoAnchor = where on the icon the bubble attaches (0..1); tailOffset = where on the bubble that point is (0..1, (0.5, 1) = bottom centre); bubbleSize = the measured bubble. With no icon (a bubble at a position), iconSize is 0 and both anchors (0.5, 0.5). Android: InfoBubbleOverlay (compose, info/InfoWindowOverlay.kt).",
+  "cases": [
+    { "id": "no-icon-bottom-centre-tail", "fn": "infoBubbleOffset",
+      "input": { "position": { "x": 200, "y": 300 }, "iconSize": { "width": 0, "height": 0 }, "iconAnchor": { "x": 0.5, "y": 0.5 }, "infoAnchor": { "x": 0.5, "y": 0.5 }, "tailOffset": { "x": 0.5, "y": 1.0 }, "bubbleSize": { "width": 120, "height": 60 } } },
+    { "id": "pin-anchored-at-its-tip-bubble-on-its-top", "fn": "infoBubbleOffset",
+      "input": { "position": { "x": 200, "y": 300 }, "iconSize": { "width": 32, "height": 48 }, "iconAnchor": { "x": 0.5, "y": 1.0 }, "infoAnchor": { "x": 0.5, "y": 0.0 }, "tailOffset": { "x": 0.5, "y": 1.0 }, "bubbleSize": { "width": 120, "height": 60 } } },
+    { "id": "off-centre-anchors-and-a-custom-tail", "fn": "infoBubbleOffset",
+      "input": { "position": { "x": 50.5, "y": 80.25 }, "iconSize": { "width": 40, "height": 40 }, "iconAnchor": { "x": 0.25, "y": 0.75 }, "infoAnchor": { "x": 1.0, "y": 0.5 }, "tailOffset": { "x": 0.0, "y": 0.5 }, "bubbleSize": { "width": 90, "height": 30 } } },
+    { "id": "unmeasured-bubble", "fn": "infoBubbleOffset",
+      "input": { "position": { "x": 10, "y": 20 }, "iconSize": { "width": 32, "height": 48 }, "iconAnchor": { "x": 0.5, "y": 1.0 }, "infoAnchor": { "x": 0.5, "y": 0.0 }, "tailOffset": { "x": 0.5, "y": 1.0 }, "bubbleSize": { "width": 0, "height": 0 } } }
+  ]
+}

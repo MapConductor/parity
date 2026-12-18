@@ -1,0 +1,334 @@
+{
+ "$comment": "AddProgressTracker: onAddStart / onAddProgress / onAddEnd of one bulk overlay. Time is a clock the runner moves (ms), starting at 10000; nothing waits for real time. Steps: set = the collection's whole list now (states { ref, id }; an id not in the last list is new); arrived = the map reports these objects drawn; drawing = the overlay's tiles start / stop being drawn; advance = move the clock, running the timers that come due. Constants: settle 400 ms of quiet before an end, 200 ms of drawing alone before a start(0), progress at most every 100 ms. Expected: every callback, in order. Android reference: AddProgressTracker (compose, AddProgress.kt).",
+ "cases": [
+  {
+   "id": "all-arrive-then-quiet",
+   "fn": "AddProgressTracker",
+   "input": {
+    "steps": [
+     {
+      "set": [
+       {
+        "ref": "a",
+        "id": "a"
+       },
+       {
+        "ref": "b",
+        "id": "b"
+       },
+       {
+        "ref": "c",
+        "id": "c"
+       }
+      ]
+     },
+     {
+      "arrived": [
+       "a"
+      ]
+     },
+     {
+      "arrived": [
+       "b",
+       "c"
+      ]
+     },
+     {
+      "advance": 500
+     }
+    ]
+   }
+  },
+  {
+   "id": "progress-at-most-every-100ms",
+   "fn": "AddProgressTracker",
+   "input": {
+    "steps": [
+     {
+      "set": [
+       {
+        "ref": "s0",
+        "id": "s0"
+       },
+       {
+        "ref": "s1",
+        "id": "s1"
+       },
+       {
+        "ref": "s2",
+        "id": "s2"
+       },
+       {
+        "ref": "s3",
+        "id": "s3"
+       },
+       {
+        "ref": "s4",
+        "id": "s4"
+       }
+      ]
+     },
+     {
+      "arrived": [
+       "s0"
+      ]
+     },
+     {
+      "advance": 10
+     },
+     {
+      "arrived": [
+       "s1"
+      ]
+     },
+     {
+      "arrived": [
+       "s2"
+      ]
+     },
+     {
+      "advance": 150
+     },
+     {
+      "arrived": [
+       "s3",
+       "s4"
+      ]
+     },
+     {
+      "advance": 500
+     }
+    ]
+   }
+  },
+  {
+   "id": "an-empty-list-after-nothing-calls-nothing",
+   "fn": "AddProgressTracker",
+   "input": {
+    "steps": [
+     {
+      "set": []
+     },
+     {
+      "advance": 1000
+     }
+    ]
+   }
+  },
+  {
+   "id": "removals-only-start-and-end-with-zero",
+   "fn": "AddProgressTracker",
+   "input": {
+    "steps": [
+     {
+      "set": [
+       {
+        "ref": "a",
+        "id": "a"
+       },
+       {
+        "ref": "b",
+        "id": "b"
+       }
+      ]
+     },
+     {
+      "arrived": [
+       "a",
+       "b"
+      ]
+     },
+     {
+      "advance": 500
+     },
+     {
+      "set": [
+       {
+        "ref": "a",
+        "id": "a"
+       }
+      ]
+     },
+     {
+      "advance": 500
+     }
+    ]
+   }
+  },
+  {
+   "id": "a-state-removed-before-it-arrived-no-longer-counts",
+   "fn": "AddProgressTracker",
+   "input": {
+    "steps": [
+     {
+      "set": [
+       {
+        "ref": "a",
+        "id": "a"
+       },
+       {
+        "ref": "b",
+        "id": "b"
+       },
+       {
+        "ref": "c",
+        "id": "c"
+       }
+      ]
+     },
+     {
+      "arrived": [
+       "a"
+      ]
+     },
+     {
+      "set": [
+       {
+        "ref": "a",
+        "id": "a"
+       },
+       {
+        "ref": "b",
+        "id": "b"
+       }
+      ]
+     },
+     {
+      "arrived": [
+       "b"
+      ]
+     },
+     {
+      "advance": 500
+     }
+    ]
+   }
+  },
+  {
+   "id": "drawing-keeps-the-end-waiting",
+   "fn": "AddProgressTracker",
+   "input": {
+    "steps": [
+     {
+      "set": [
+       {
+        "ref": "a",
+        "id": "a"
+       }
+      ]
+     },
+     {
+      "drawing": true
+     },
+     {
+      "arrived": [
+       "a"
+      ]
+     },
+     {
+      "advance": 600
+     },
+     {
+      "drawing": false
+     },
+     {
+      "advance": 300
+     },
+     {
+      "advance": 200
+     }
+    ]
+   }
+  },
+  {
+   "id": "drawing-alone-starts-after-the-delay",
+   "fn": "AddProgressTracker",
+   "input": {
+    "steps": [
+     {
+      "drawing": true
+     },
+     {
+      "advance": 250
+     },
+     {
+      "drawing": false
+     },
+     {
+      "advance": 500
+     }
+    ]
+   }
+  },
+  {
+   "id": "brief-drawing-calls-nothing",
+   "fn": "AddProgressTracker",
+   "input": {
+    "steps": [
+     {
+      "drawing": true
+     },
+     {
+      "advance": 100
+     },
+     {
+      "drawing": false
+     },
+     {
+      "advance": 1000
+     }
+    ]
+   }
+  },
+  {
+   "id": "new-states-while-others-are-coming-start-over-without-an-end",
+   "fn": "AddProgressTracker",
+   "input": {
+    "steps": [
+     {
+      "set": [
+       {
+        "ref": "a",
+        "id": "a"
+       },
+       {
+        "ref": "b",
+        "id": "b"
+       }
+      ]
+     },
+     {
+      "arrived": [
+       "a"
+      ]
+     },
+     {
+      "set": [
+       {
+        "ref": "a",
+        "id": "a"
+       },
+       {
+        "ref": "b",
+        "id": "b"
+       },
+       {
+        "ref": "c",
+        "id": "c"
+       }
+      ]
+     },
+     {
+      "arrived": [
+       "b",
+       "c"
+      ]
+     },
+     {
+      "advance": 500
+     }
+    ]
+   }
+  }
+ ]
+}
