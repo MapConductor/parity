@@ -73,7 +73,11 @@ android-sdk / ios-sdk / flutter-sdk / JS（js-sdk-core + React / Vue / Astro）�
               `tools/fill-expected.mjs` が Android の移植である JS 実装を走らせて出した（時計は 10000 ms 始まり）。
               Android 本体での照合は段 1（AddProgressTracker / 配置計算を core へ移したとき、Android の実行器で）。
               見つけた小さなずれ: JS の AddProgressTracker は lastProgressAt を 0 で始める（Android は -inf）。段 2 で直す。
-        - [ ] 実行器を manifest を読む形に（pending / behaviour pending の部品のケースは飛ばす。ok なら必須）。
+        - [x] 実行器を manifest を読む形に（2026-12-19）: pending / behaviour pending の部品のケースは理由付きで飛ばし、
+              ok なら必須（アダプタが無ければ失敗）。これで vectors を足しても未到達のプラットフォームは落ちず、ok に
+              変わった部品から自動で必須になる。PR: js-sdk-core#68・android-sdk-core#69・ios-sdk-core#65・flutter-sdk#2。
+              手元の結果（26 ケース）: Android 7 通過 / 19 保留、iOS 16 通過 / 10 保留、JS 5 通過 / 21 保留。
+              **iOS の AddProgressTracker は 9 本の時系列すべてで Android 由来の期待値と一致**（iOS は既に core にあり ok）。
   - [ ] 0d. 各 SDK の CI に組み込む。2026-12-19: MapConductor/parity を public で作成。umbrella 4 つに submodule +
         `parity.yml`（manifest の検査）の PR: android-sdk#166・ios-sdk#61・react-sdk#131・flutter-sdk#1、いずれも CI 通過。
         flutter-sdk#1 は vectors の実行も含む（Flutter は core が同じリポジトリにあるため）。vuejs-sdk / astro は段 2 で。
