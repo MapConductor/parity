@@ -291,7 +291,8 @@
    },
    "ios": {
     "status": "ok",
-    "file": "ios-sdk-core/Sources/MapConductorCore/map/AttributionRule.swift"
+    "file": "ios-sdk-core/Sources/MapConductorCore/map/AttributionRule.swift",
+    "note": "takes [RasterLayer] (the SwiftUI item, MapLayerItems.swift) where the others take raster layer states; take [RasterLayerState] when the core is split (step 3)"
    },
    "js": {
     "status": "pending",

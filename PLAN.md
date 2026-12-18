@@ -64,11 +64,17 @@ android-sdk / ios-sdk / flutter-sdk / JS（js-sdk-core + React / Vue / Astro）�
         到達度（ok / 23）: Android 12・iOS 10・JS 11・Flutter 12。`tools/locate.mjs Name` で宣言の場所を探せる。
   - [ ] 0c. vectors v0: OwnedOverlays + syncXxxState、AddProgressTracker、吹き出し配置、attribution 解決。
         実行器を 4 言語分。
-        - [x] attribution（7 ケース、`vectors/attribution.json`）。実行器: JS 5 通過 + 2 pending（resolveMapAttributions
-              が js に無い）、Android 7 通過（2026-12-19、手元）。Flutter は CI で、iOS は xcodebuild で確認中。
+        - [x] attribution（7 ケース、`vectors/attribution.json`）。4 プラットフォームで同じ結果（2026-12-19）:
+              Android 7 通過（手元 gradle）、iOS 7 通過（xcodebuild、iPhone 17 Pro）、Flutter 7 通過（flutter-sdk#1 の CI）、
+              JS 5 通過 + 2 pending（resolveMapAttributions が js-sdk-core に無い）。実行器の PR:
+              android-sdk-core#68・ios-sdk-core#63・js-sdk-core#67（Flutter は flutter-sdk#1 に同梱）。
+              見つけた構造のずれ: iOS の resolveMapAttributions だけ SwiftUI の RasterLayer を受け取る（manifest に記録）。
+        - [ ] OwnedOverlays + syncXxxState、AddProgressTracker、吹き出し配置（infoBubbleOffset）。
   - [ ] 0d. 各 SDK の CI に組み込む。2026-12-19: MapConductor/parity を public で作成。umbrella 4 つに submodule +
         `parity.yml`（manifest の検査）の PR: android-sdk#166・ios-sdk#61・react-sdk#131・flutter-sdk#1、いずれも CI 通過。
-        vuejs-sdk / astro は段 2 で。
+        flutter-sdk#1 は vectors の実行も含む（Flutter は core が同じリポジトリにあるため）。vuejs-sdk / astro は段 2 で。
+        マージの順: umbrella の PR（parity 入り）と core の実行器 PR はどちらが先でもよい（実行器は parity が無ければ
+        飛ばす）。両方入ったら umbrella で core の submodule を上げると、umbrella の CI で vectors が走り始める。
 - [ ] 1. Android: MapViewBinder を core に。Longdo / MapTiler も Binder に乗せる。同一 id の扱いを「写す」へ。
        AddProgressTracker / InfoBubble 配置計算を core へ。
 - [ ] 2. JS: js-sdk-core に同じ名前・同じ形で（OwnedOverlays / syncXxxState / AddProgressTracker /
