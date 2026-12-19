@@ -126,6 +126,28 @@ android-sdk / ios-sdk / flutter-sdk / JS（js-sdk-core + React / Vue / Astro）�
         既存の問題（develop でも同じ）: React の ArcGIS 3D の複数吹き出しで Scheduler 例外、Cesium のラスターで 404。
 - [ ] 3. iOS: MapConductorCore を分ける。各 *MapHost の接続を Binder へ。スコープを通すオーバーレイの種類を
        全 provider で揃える（いま MapLibre はマーカーと地表画像を通していない）。
+       iOS は SwiftUI がカメラのフレームごとに MapViewContent（値）を組み直し、各 MapHost の updateContent が
+       種類ごとの全件をコレクタへ渡す。Android / JS の「コンポーネントが自分の分をコレクタへ足す」とは前提が
+       違うので、同じ部品を同じ名前で置いたうえで、つなぎ方だけ iOS の形にする。
+  - [x] 3a. UI 非依存の部品を core へ（2026-12-20、ios-sdk-core#66）。OwnedOverlays・syncXxxState 4 つ・
+        infoBubbleOffset（InfoBubbleOverlayCoordinator が呼ぶ）・polygonOf・MarkerIconExtent
+        （MarkerHitTest.extentRatio から）。resolveMapAttributions は RasterLayerState を受け取る
+        （SwiftUI の RasterLayer 版は deprecated で残す）。すべて @_spi(MapConductorDriver)。
+        **iOS で 26 本すべて実行・一致（保留 0）**、core のテスト 610 本通過。
+        写しは StateMutationSignal.silently の中で行い、値が同じフィールドは書かない（iOS の円は書いただけで
+        revision が進み描き直しになるため）。同じ配列（SwiftUI が毎フレーム返す）は走査しない。
+        OwnedOverlays はまだ content の経路に入っていない（3c で Binder と一緒に）。
+  - [ ] 3b. MapConductorCore を UI 非依存部分と SwiftUI 層に分ける。SwiftUI を import しているのは 10 ファイル
+        （DSL の Marker / Circle ... / Markers ...、MapViewContent・ビルダー、MapViewBase・MapViewCoordinatorBase、
+        InfoBubbleOverlayCoordinator・DefaultInfoBubbleView、MapAttributionOverlay、MapViewStyleHost）。
+        core 側から SwiftUI 層への依存は 3 つだけ: OnMapEventHandler / OnCameraMoveHandler の型別名、
+        RasterLayerMounting、AddProgressHost.sync(content:)。InfoBubbleEntry はこのとき core に置く
+        （吹き出しの中身は UI 層の値、配置と表示の管理は core）。
+        サンプルの 213 ファイルと拡張モジュールは MapConductorCore だけを import して DSL を使っているので、
+        モジュール名の決め方が互換性を左右する（ユーザーに確認する）。
+  - [ ] 3c. MapViewBinder を core に。MapViewScope（MapOverlayScope の改名、buildRegistry）を通して全種類の
+        オーバーレイを渡す。各 *MapHost（12）と RN の MCReactNativeMapViewBase が Binder を呼ぶ。
+        content → scope（OwnedOverlays を通す）は SwiftUI 層の 1 か所に。
 - [ ] 4. Flutter: 同じ構造で欠けを埋める（追加進捗、attribution 表示、吹き出し配置を SDK へ、同一 id の扱い）。
 
 ## 調査結果（2026-12-19）

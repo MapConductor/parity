@@ -81,8 +81,9 @@
     "file": "android-sdk-core/src/main/java/com/mapconductor/core/OwnedOverlays.kt"
    },
    "ios": {
-    "status": "pending",
-    "note": "collector replaces the object (step 3)"
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorCore/overlay/OwnedOverlays.swift",
+    "note": "not yet used by the content path: MapViewContent still goes to the collectors as it is, so a new object with the same id replaces the old one (step 3c, with MapViewBinder)"
    },
    "js": {
     "status": "ok",
@@ -104,7 +105,8 @@
     "file": "android-sdk-core/src/main/java/com/mapconductor/core/marker/SyncMarkerState.kt"
    },
    "ios": {
-    "status": "pending"
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorCore/marker/SyncMarkerState.swift"
    },
    "js": {
     "status": "ok",
@@ -124,7 +126,8 @@
     "file": "android-sdk-core/src/main/java/com/mapconductor/core/circle/SyncCircleState.kt"
    },
    "ios": {
-    "status": "pending"
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorCore/circle/SyncCircleState.swift"
    },
    "js": {
     "status": "ok",
@@ -144,7 +147,8 @@
     "file": "android-sdk-core/src/main/java/com/mapconductor/core/polyline/SyncPolylineState.kt"
    },
    "ios": {
-    "status": "pending"
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorCore/polyline/SyncPolylineState.swift"
    },
    "js": {
     "status": "ok",
@@ -164,7 +168,8 @@
     "file": "android-sdk-core/src/main/java/com/mapconductor/core/polygon/SyncPolygonState.kt"
    },
    "ios": {
-    "status": "pending"
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorCore/polygon/SyncPolygonState.swift"
    },
    "js": {
     "status": "ok",
@@ -297,8 +302,7 @@
    },
    "ios": {
     "status": "ok",
-    "file": "ios-sdk-core/Sources/MapConductorCore/map/AttributionRule.swift",
-    "note": "takes [RasterLayer] (the SwiftUI item, MapLayerItems.swift) where the others take raster layer states; take [RasterLayerState] when the core is split (step 3)"
+    "file": "ios-sdk-core/Sources/MapConductorCore/map/AttributionRule.swift"
    },
    "js": {
     "status": "ok",
@@ -363,8 +367,8 @@
     "file": "android-sdk-core/src/main/java/com/mapconductor/core/rectangle/RectanglePolygon.kt"
    },
    "ios": {
-    "status": "pending",
-    "note": "RectangleState.polygon read in MapCollectionItems.swift (SwiftUI file) (step 3)"
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorCore/rectangle/RectanglePolygon.swift"
    },
    "js": {
     "status": "ok",
@@ -385,8 +389,8 @@
     "file": "android-sdk-core/src/main/java/com/mapconductor/core/marker/MarkerIconExtent.kt"
    },
    "ios": {
-    "status": "pending",
-    "note": "in MarkerHitTest.swift without this name (step 3)"
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorCore/marker/MarkerIconExtent.swift"
    },
    "js": {
     "status": "ok",
@@ -432,8 +436,8 @@
     "file": "android-sdk-core/src/main/java/com/mapconductor/core/info/InfoBubbleOffset.kt"
    },
    "ios": {
-    "status": "pending",
-    "note": "inside InfoBubbleOverlayCoordinator (step 3)"
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorCore/info/InfoBubbleOffset.swift"
    },
    "js": {
     "status": "ok",
