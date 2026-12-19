@@ -77,8 +77,8 @@
    "kind": "class",
    "summary": "A bulk overlay (Markers(states) ...): keep the first object per id, copy later values into it, diff added/removed ids.",
    "android": {
-    "status": "pending",
-    "note": "bulk composables replace the object (step 1, decision 3)"
+    "status": "ok",
+    "file": "android-sdk-core/src/main/java/com/mapconductor/core/OwnedOverlays.kt"
    },
    "ios": {
     "status": "pending",
@@ -99,7 +99,8 @@
    "kind": "function",
    "summary": "Copies a marker state's values into the stable one (OwnedOverlays).",
    "android": {
-    "status": "pending"
+    "status": "ok",
+    "file": "android-sdk-core/src/main/java/com/mapconductor/core/marker/SyncMarkerState.kt"
    },
    "ios": {
     "status": "pending"
@@ -118,7 +119,8 @@
    "kind": "function",
    "summary": "As syncMarkerState, for circles.",
    "android": {
-    "status": "pending"
+    "status": "ok",
+    "file": "android-sdk-core/src/main/java/com/mapconductor/core/circle/SyncCircleState.kt"
    },
    "ios": {
     "status": "pending"
@@ -136,7 +138,8 @@
    "kind": "function",
    "summary": "As syncMarkerState, for polylines.",
    "android": {
-    "status": "pending"
+    "status": "ok",
+    "file": "android-sdk-core/src/main/java/com/mapconductor/core/polyline/SyncPolylineState.kt"
    },
    "ios": {
     "status": "pending"
@@ -154,7 +157,8 @@
    "kind": "function",
    "summary": "As syncMarkerState, for polygons (holes are not unioned here).",
    "android": {
-    "status": "pending"
+    "status": "ok",
+    "file": "android-sdk-core/src/main/java/com/mapconductor/core/polygon/SyncPolygonState.kt"
    },
    "ios": {
     "status": "pending"

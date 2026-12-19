@@ -96,7 +96,9 @@ android-sdk / ios-sdk / flutter-sdk / JS（js-sdk-core + React / Vue / Astro）�
         MapTiler の 3 か所を置き換えた。既にあったずれ: Longdo / MapTiler はマーカーアニメーションのホストを
         繋いでいなかった（コントローラ側が未対応なので実害は無かった）。
         残り: RN の NativeExtensionRendering（js-sdk-react/android）。RN の実機確認と一緒に別 PR で。
-  - [ ] 1e. OwnedOverlays + syncXxxState（同一 id は「写す」）。
+  - [x] 1e. OwnedOverlays + syncXxxState（同一 id は「写す」、2026-12-19、branch `refactor/owned-overlays`）。
+        写しは StateMutationSignal.silently の中で行い 1 件ずつは通知しない（一覧をまとめて渡し、描画側が値の
+        スナップショットで比べる）。**Android で 26 本すべて実行・一致（保留 0）**。72 万の円の絞り込みも従来どおり。
 - [ ] 2. JS: js-sdk-core に同じ名前・同じ形で（OwnedOverlays / syncXxxState / AddProgressTracker /
        MarkerAnimationStore / MapViewScope / infoBubbleStyles / boundsRing / 配置計算 / attribution 解決 /
        MapViewBinder）。js-sdk-react / js-sdk-vue / astro-sdk と provider View を薄くする。
