@@ -116,8 +116,14 @@ android-sdk / ios-sdk / flutter-sdk / JS（js-sdk-core + React / Vue / Astro）�
         共有の mutation 経路を使っていなかった。どちらも core を使うことで解消。
         実機（Pixel 5a、RN release）で見つかった既存の問題: US Antenna Horizons（72 万円）で AT&T を外して
         戻すとアプリが終わる（ShapeTileSet の OOM か前面での強制終了）。develop でも同じ。段 2 とは別に扱う。
-        残り: astro-sdk（GitHub に未登録の作業ツリー。ユーザーに確認してから）。
-  - [ ] 2b. MapViewBinder を js-sdk-core に。react-for-* / vue-for-* の View を Binder 呼び出しに薄くする。
+        astro-sdk は MapConductor/astro-sdk（private、2026-12-19 作成）で 2b と一緒に。
+  - [x] 2b. MapViewBinder を js-sdk-core に（2026-12-19、js-sdk-core#70）。react-for-* 15 本・vue-for-* 15 本・
+        astro-sdk の MapViewElement・RN の NativeMapViewHost が各自の約 35 行（描画購読・hasX/updateX・
+        アニメーションのホスト）をやめて bindOverlays / unbindOverlays を呼ぶ。destroy は持たない（JS では
+        provider がコントローラを持って壊す）。Compose の再構成の代わりに onMarkerUpdated / onRasterLayerUpdated。
+        見つかったずれ: Astro の sync だけ中心・点列を値で比べていた → core をそれに揃えた（同じ値で作り直した
+        一覧は描き直さない）。Astro にも 2a（core の部品へ置き換え）を適用。
+        既存の問題（develop でも同じ）: React の ArcGIS 3D の複数吹き出しで Scheduler 例外、Cesium のラスターで 404。
 - [ ] 3. iOS: MapConductorCore を分ける。各 *MapHost の接続を Binder へ。スコープを通すオーバーレイの種類を
        全 provider で揃える（いま MapLibre はマーカーと地表画像を通していない）。
 - [ ] 4. Flutter: 同じ構造で欠けを埋める（追加進捗、attribution 表示、吹き出し配置を SDK へ、同一 id の扱い）。
