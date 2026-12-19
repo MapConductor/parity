@@ -105,6 +105,19 @@ android-sdk / ios-sdk / flutter-sdk / JS（js-sdk-core + React / Vue / Astro）�
 - [ ] 2. JS: js-sdk-core に同じ名前・同じ形で（OwnedOverlays / syncXxxState / AddProgressTracker /
        MarkerAnimationStore / MapViewScope / infoBubbleStyles / boundsRing / 配置計算 / attribution 解決 /
        MapViewBinder）。js-sdk-react / js-sdk-vue / astro-sdk と provider View を薄くする。
+  - [x] 2a. UI 非依存の部品を js-sdk-core へ（2026-12-19、js-sdk-core#69・js-sdk-react#34・js-sdk-vue#2）。
+        OwnedOverlays・syncXxxState 4 つ・AddProgressTracker・MarkerAnimationStore・MapViewScope・
+        infoBubbleOffset・polygonOf・resolveMapAttributions・infoBubbleStyles・boundsRing。React / Vue の
+        コピーは削除、MapViewScope / InfoBubbleEntry は名前を残して core のものを継承（吹き出しの中身の型だけ
+        UI 層）。**JS で 26 本すべて実行・一致（保留 0）**。AddProgressTracker の lastProgressAt を -Infinity に
+        （Android と同じ）。OwnedOverlays は JS ではコレクタに直接差分を渡す（Android は Change を返して
+        Compose の flow が合流する。manifest の note に記録）。
+        ついでに見つかったずれ: RN の syncXxxState は onAdded を写していなかった。RN の MapViewScope だけ
+        共有の mutation 経路を使っていなかった。どちらも core を使うことで解消。
+        実機（Pixel 5a、RN release）で見つかった既存の問題: US Antenna Horizons（72 万円）で AT&T を外して
+        戻すとアプリが終わる（ShapeTileSet の OOM か前面での強制終了）。develop でも同じ。段 2 とは別に扱う。
+        残り: astro-sdk（GitHub に未登録の作業ツリー。ユーザーに確認してから）。
+  - [ ] 2b. MapViewBinder を js-sdk-core に。react-for-* / vue-for-* の View を Binder 呼び出しに薄くする。
 - [ ] 3. iOS: MapConductorCore を分ける。各 *MapHost の接続を Binder へ。スコープを通すオーバーレイの種類を
        全 provider で揃える（いま MapLibre はマーカーと地表画像を通していない）。
 - [ ] 4. Flutter: 同じ構造で欠けを埋める（追加進捗、attribution 表示、吹き出し配置を SDK へ、同一 id の扱い）。
