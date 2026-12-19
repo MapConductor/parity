@@ -14,7 +14,9 @@ const ROOT = rootArg > 0 ? process.argv[rootArg + 1] : new URL('../..', import.m
 const SOURCES = [
   { platform: 'android', layer: 'core', file: 'android-sdk/android-sdk-core/api/android-sdk-core.api', parse: parseKotlinApi },
   { platform: 'android', layer: 'ui', file: 'android-sdk/android-sdk-compose/api/android-sdk-compose.api', parse: parseKotlinApi },
-  { platform: 'ios', layer: 'core+ui', file: 'ios-sdk/ios-sdk-core/api/MapConductorCore.api.swift', parse: parseSwiftApi },
+  // MapConductorCore only re-exports these two since the split (PLAN.md step 3b).
+  { platform: 'ios', layer: 'core', file: 'ios-sdk/ios-sdk-core/api/MapConductorFoundation.api.swift', parse: parseSwiftApi },
+  { platform: 'ios', layer: 'ui', file: 'ios-sdk/ios-sdk-core/api/MapConductorSwiftUI.api.swift', parse: parseSwiftApi },
   { platform: 'js', layer: 'core', file: 'react-sdk/js-sdk-core/api/js-sdk-core.api.d.ts', parse: parseDts },
   { platform: 'js-react', layer: 'ui', file: 'react-sdk/js-sdk-react/api/js-sdk-react.api.d.ts', parse: parseDts },
   { platform: 'flutter', layer: 'core', dir: 'flutter-sdk/flatter-sdk-core/lib', parse: parseDart },
@@ -47,7 +49,7 @@ function parseKotlinApi(text) {
 function parseSwiftApi(text) {
   const out = [];
   const re = /^(?:@[\w()., ]+ )*(?:public|open) (?:final )?(class|struct|protocol|enum|actor|typealias|func) ([A-Za-z_]\w*)/gm;
-  for (const m of text.matchAll(re)) out.push({ name: m[2], kind: m[1], source: 'MapConductorCore' });
+  for (const m of text.matchAll(re)) out.push({ name: m[2], kind: m[1], source: 'swiftinterface' });
   return out;
 }
 

@@ -17,7 +17,9 @@ export const PLATFORMS = {
 export const LAYER_OF = (platform, file) => {
   if (platform === 'android') return file.includes('android-sdk-compose/') ? 'ui' : 'core';
   if (platform === 'js') return file.includes('js-sdk-core/') ? 'core' : 'ui';
-  if (platform === 'ios') return /import SwiftUI/.test(readFileSync(file, 'utf8')) ? 'ui' : 'core';
+  // MapConductorSwiftUI is the UI layer; a file anywhere else that imports
+  // SwiftUI is too, so nothing UI-bound passes as core in MapConductorFoundation.
+  if (platform === 'ios') return file.includes('/Sources/MapConductorSwiftUI/') || /import SwiftUI/.test(readFileSync(file, 'utf8')) ? 'ui' : 'core';
   return 'core';
 };
 
