@@ -415,7 +415,7 @@
    "js": {
     "status": "ok",
     "file": "js-sdk-core/src/info/InfoBubbleEntry.ts",
-    "note": "js-sdk-react / js-sdk-vue extend it with their own content type (astro-sdk: step 2, not yet on GitHub)"
+    "note": "js-sdk-react / js-sdk-vue / astro-sdk extend it with their own content type"
    },
    "flutter": {
     "status": "pending",
@@ -503,8 +503,9 @@
     "note": "new; replaces the wiring in each *MapHost (step 3)"
    },
    "js": {
-    "status": "pending",
-    "note": "new; replaces the wiring in each provider View x 3 frameworks (step 2)"
+    "status": "ok",
+    "file": "js-sdk-core/src/map/MapViewBinder.ts",
+    "note": "react-for-* / vue-for-* views, astro-sdk's MapViewElement and React Native's NativeMapViewHost call it. No destroy(): in JS the provider object owns the controller and tears it down; views call unbindOverlays() first. Hooks onMarkerUpdated / onRasterLayerUpdated stand in for Compose recomposition."
    },
    "flutter": {
     "status": "pending",
