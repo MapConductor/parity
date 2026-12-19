@@ -35,7 +35,7 @@
    },
    "ios": {
     "status": "pending",
-    "note": "iOS uses bindOverlayCollector(_:to:) instead of a registry (step 3)"
+    "note": "MapViewBinder binds each kind to its controller directly (OverlaySink); a registry comes if a kind needs more than one renderer (step 3d)"
    },
    "js": {
     "status": "ok",
@@ -56,10 +56,9 @@
     "file": "android-sdk-core/src/main/java/com/mapconductor/core/map/MapViewScope.kt"
    },
    "ios": {
-    "status": "pending",
-    "file": "ios-sdk-core/Sources/MapConductorFoundation/overlay/MapOverlayScope.swift",
-    "name": "MapOverlayScope",
-    "note": "rename to MapViewScope, add buildRegistry (step 3)"
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorFoundation/map/MapViewScope.swift",
+    "note": "collectors only; info bubbles, marker animations and tiling options still go from the content to each host (step 3d)"
    },
    "js": {
     "status": "ok",
@@ -82,8 +81,7 @@
    },
    "ios": {
     "status": "ok",
-    "file": "ios-sdk-core/Sources/MapConductorFoundation/overlay/OwnedOverlays.swift",
-    "note": "not yet used by the content path: MapViewContent still goes to the collectors as it is, so a new object with the same id replaces the old one (step 3c, with MapViewBinder)"
+    "file": "ios-sdk-core/Sources/MapConductorFoundation/overlay/OwnedOverlays.swift"
    },
    "js": {
     "status": "ok",
@@ -503,8 +501,9 @@
     "note": "Compose MapViewBase, Longdo and MapTiler call it; so does React Native's extension layer (js-sdk-react android, markers = false: RN hands markers to the controller itself)"
    },
    "ios": {
-    "status": "pending",
-    "note": "new; replaces the wiring in each *MapHost (step 3)"
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorFoundation/map/MapViewBinder.swift",
+    "note": "binds each kind to its controller (OverlaySink) instead of a MapOverlayRegistry; the SwiftUI layer's apply(content) feeds it. Markers stay on each host's syncMarkers except OpenMobileMaps, and ground images on MapLibre / Mapbox / Mappls / MapTiler (step 3d). The marker animation host and info bubbles are still set up by each host."
    },
    "js": {
     "status": "ok",

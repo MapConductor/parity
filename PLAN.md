@@ -152,9 +152,27 @@ android-sdk / ios-sdk / flutter-sdk / JS（js-sdk-core + React / Vue / Astro）�
         落ちる既存の問題（未調査）。
         残り: provider と拡張の API ベースライン（`MapConductorCore::X` が `MapConductorFoundation::X` に変わる機械的な差分、
         CI は core と icons しか見ない）は 3c で各 provider を触るときに一緒に録り直す。InfoBubbleEntry は 3c へ。
-  - [ ] 3c. MapViewBinder を core に。MapViewScope（MapOverlayScope の改名、buildRegistry）を通して全種類の
-        オーバーレイを渡す。各 *MapHost（12）と RN の MCReactNativeMapViewBase が Binder を呼ぶ。
-        content → scope（OwnedOverlays を通す）は SwiftUI 層の 1 か所に。
+  - [x] 3c. MapViewBinder を core に（2026-12-20、ios-sdk-core#68 + ios-for-* 12 本の PR）。
+        `MapViewBinder.bindOverlays(markers:circles:...)` が種類ごとのコントローラを `OverlaySink` で受け取る
+        （nil = その種類はホストが自分で描く）。SwiftUI 層の `binder.apply(content)` が全種類を OwnedOverlays に
+        通してからコレクタへ渡す。**同一 id は「写す」になった（決めたこと 3）。** 黙って写した値は
+        `OverlayCollector.resend()` で一覧ごと渡し直す（同じオブジェクトなのでコレクタは変化に気づかない）。
+        MapOverlayScope は MapViewScope に改名（旧名は deprecated の別名）。12 のホストは自前の scope +
+        bindOverlayCollector + 種類ごとの sync をやめて Binder を呼ぶ。RN の iOS は各ホストの updateContent を
+        呼ぶだけなので変更なし。
+        既にあったずれ: HERE だけシーン再読み込みでコレクタを空にしていた（そのまま scope.clear に）、
+        テンプレートは unbind でコレクタを放していなかった（Binder で放す）、テンプレートは @_spi 無しで
+        import していた。
+        確認: core 614 本（Binder 4 本を追加）・parity 26 本、全 provider がビルド、iPad の UI テスト 59 本が
+        3b と 1 本ずつ同じ結果（39 通過・2 スキップ、落ちる 18 本は develop と同じ）。
+        provider と拡張の API ベースラインを録り直した（モジュール名の接頭辞だけ。geojson / kml は古い
+        コンパイラの表記 `Swift.Int` も）。
+        テンプレートの PR は単体 CI が赤になる: 単体ビルドは GitHub の core 1.5.0 を引き、MapViewBinder が
+        まだ無い。core のリリース後に通る（マージはユーザー判断）。
+  - [ ] 3d. マーカーと地表画像も全 provider でコレクタを通す（いまマーカーは OpenMobileMaps 以外が各自の
+        syncMarkers、地表画像は MapLibre / Mapbox / Mappls / MapTiler が自前の sync）。マーカーアニメーションの
+        ホストと吹き出し（InfoBubbleEntry を core へ）も Binder に。MapViewScope に吹き出し・アニメーション・
+        タイル設定を持たせて Android の形に。
 - [ ] 4. Flutter: 同じ構造で欠けを埋める（追加進捗、attribution 表示、吹き出し配置を SDK へ、同一 id の扱い）。
 
 ## 調査結果（2026-12-19）
