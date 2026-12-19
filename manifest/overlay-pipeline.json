@@ -486,8 +486,9 @@
    "kind": "class",
    "summary": "Everything a map view does once its controller exists, UI-free: controller on the state, camera to state, overlay rendering, update handlers, UI settings, restriction, marker rendering support, map loaded. Every provider View on every platform calls it.",
    "android": {
-    "status": "pending",
-    "note": "new; extracted from compose MapViewBase (step 1)"
+    "status": "ok",
+    "file": "android-sdk-core/src/main/java/com/mapconductor/core/map/MapViewBinder.kt",
+    "note": "Compose MapViewBase, Longdo and MapTiler call it; React Native's extension layer (js-sdk-react android) still has its own copy"
    },
    "ios": {
     "status": "pending",
