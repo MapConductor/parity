@@ -62,8 +62,8 @@
     "note": "rename to MapViewScope, add buildRegistry (step 3)"
    },
    "js": {
-    "status": "pending",
-    "note": "three copies in js-sdk-react / js-sdk-vue / astro-sdk; move to js-sdk-core (step 2)"
+    "status": "ok",
+    "file": "js-sdk-core/src/map/MapViewScope.ts"
    },
    "flutter": {
     "status": "pending",
@@ -85,8 +85,9 @@
     "note": "collector replaces the object (step 3)"
    },
    "js": {
-    "status": "pending",
-    "note": "three identical copies in the UI layers (step 2)"
+    "status": "ok",
+    "file": "js-sdk-core/src/overlay/OwnedOverlays.ts",
+    "note": "takes the collector and hands it the difference itself (Android returns the change for the Compose flow to merge)"
    },
    "flutter": {
     "status": "pending",
@@ -106,8 +107,8 @@
     "status": "pending"
    },
    "js": {
-    "status": "pending",
-    "note": "file-local in each UI layer"
+    "status": "ok",
+    "file": "js-sdk-core/src/marker/SyncMarkerState.ts"
    },
    "flutter": {
     "status": "pending"
@@ -126,7 +127,8 @@
     "status": "pending"
    },
    "js": {
-    "status": "pending"
+    "status": "ok",
+    "file": "js-sdk-core/src/circle/SyncCircleState.ts"
    },
    "flutter": {
     "status": "pending"
@@ -145,7 +147,8 @@
     "status": "pending"
    },
    "js": {
-    "status": "pending"
+    "status": "ok",
+    "file": "js-sdk-core/src/polyline/SyncPolylineState.ts"
    },
    "flutter": {
     "status": "pending"
@@ -164,7 +167,8 @@
     "status": "pending"
    },
    "js": {
-    "status": "pending"
+    "status": "ok",
+    "file": "js-sdk-core/src/polygon/SyncPolygonState.ts"
    },
    "flutter": {
     "status": "pending"
@@ -184,8 +188,8 @@
     "file": "ios-sdk-core/Sources/MapConductorCore/overlay/AddProgress.swift"
    },
    "js": {
-    "status": "pending",
-    "note": "three identical copies in the UI layers (step 2)"
+    "status": "ok",
+    "file": "js-sdk-core/src/overlay/AddProgress.ts"
    },
    "flutter": {
     "status": "pending",
@@ -274,8 +278,8 @@
     "note": "inside MarkerAnimationOverlayCoordinator (step 3)"
    },
    "js": {
-    "status": "pending",
-    "note": "three identical copies (step 2)"
+    "status": "ok",
+    "file": "js-sdk-core/src/marker/MarkerAnimationStore.ts"
    },
    "flutter": {
     "status": "pending",
@@ -297,8 +301,8 @@
     "note": "takes [RasterLayer] (the SwiftUI item, MapLayerItems.swift) where the others take raster layer states; take [RasterLayerState] when the core is split (step 3)"
    },
    "js": {
-    "status": "pending",
-    "note": "split into resolveAttributionRules + resolveRasterAttributions and combined in each UI layer (step 2)"
+    "status": "ok",
+    "file": "js-sdk-core/src/map/MapAttributions.ts"
    },
    "flutter": {
     "status": "ok",
@@ -363,8 +367,8 @@
     "note": "RectangleState.polygon read in MapCollectionItems.swift (SwiftUI file) (step 3)"
    },
    "js": {
-    "status": "pending",
-    "note": "a local lambda in each UI layer (step 2)"
+    "status": "ok",
+    "file": "js-sdk-core/src/rectangle/RectanglePolygon.ts"
    },
    "flutter": {
     "status": "ok",
@@ -411,7 +415,7 @@
    "js": {
     "status": "ok",
     "file": "js-sdk-core/src/info/InfoBubbleEntry.ts",
-    "note": "js-sdk-react / js-sdk-vue / astro-sdk still declare their own (step 2)"
+    "note": "js-sdk-react / js-sdk-vue extend it with their own content type (astro-sdk: step 2, not yet on GitHub)"
    },
    "flutter": {
     "status": "pending",
@@ -432,8 +436,8 @@
     "note": "inside InfoBubbleOverlayCoordinator (step 3)"
    },
    "js": {
-    "status": "pending",
-    "note": "inside each UI layer (step 2)"
+    "status": "ok",
+    "file": "js-sdk-core/src/info/InfoBubbleOffset.ts"
    },
    "flutter": {
     "status": "pending",
