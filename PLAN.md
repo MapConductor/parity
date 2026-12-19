@@ -88,11 +88,14 @@ android-sdk / ios-sdk / flutter-sdk / JS（js-sdk-core + React / Vue / Astro）�
   - [x] 1a. AddProgressTracker を core へ（2026-12-19、android-sdk-core#70・android-sdk-compose#31）。中身は不変、
         compose には型別名を残す（RN の OverlayAddProgress が import している）。**Android 本体で add-progress の
         9 本すべて一致**（16 通過 / 10 保留）。これで 9 本は Android・iOS の両方で実行され、JS 由来の期待値と一致。
-  - [ ] 1b. infoBubbleOffset を core の純関数に（InfoBubbleOverlay の計算を抜き出す）。
-  - [ ] 1c. MapViewScope・InfoBubbleEntry を core へ。
-  - [ ] 1d. MapViewBinder を core に新設。MapViewBase・Longdo・MapTiler・RN の NativeExtensionRendering の
-        4 か所にある同じ接続（更新ハンドラ 6 種ほか）を置き換える。既にずれがある: Longdo / MapTiler は
-        マーカーアニメーションのホストを繋いでいない。
+  - [x] 1b. infoBubbleOffset を core の純関数に（android-sdk-core#71・android-sdk-compose#32）。4 本一致。
+  - [x] 1c. MapViewScope・InfoBubbleEntry を core へ（android-sdk-core#72・android-sdk-compose#33、
+        Longdo#26・MapTiler#32）。compose には型別名を残す（アプリ・プロバイダはソース互換）。InfoBubbleEntry の
+        content は JS と同じく中身を知らない値（Compose は composableContent で取り出す）。
+  - [x] 1d. MapViewBinder を core に新設（2026-12-19、branch `refactor/map-view-binder`）。MapViewBase・Longdo・
+        MapTiler の 3 か所を置き換えた。既にあったずれ: Longdo / MapTiler はマーカーアニメーションのホストを
+        繋いでいなかった（コントローラ側が未対応なので実害は無かった）。
+        残り: RN の NativeExtensionRendering（js-sdk-react/android）。RN の実機確認と一緒に別 PR で。
   - [ ] 1e. OwnedOverlays + syncXxxState（同一 id は「写す」）。
 - [ ] 2. JS: js-sdk-core に同じ名前・同じ形で（OwnedOverlays / syncXxxState / AddProgressTracker /
        MarkerAnimationStore / MapViewScope / infoBubbleStyles / boundsRing / 配置計算 / attribution 解決 /
