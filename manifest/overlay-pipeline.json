@@ -12,7 +12,7 @@
    },
    "ios": {
     "status": "ok",
-    "file": "ios-sdk-core/Sources/MapConductorCore/overlay/OverlayCollector.swift"
+    "file": "ios-sdk-core/Sources/MapConductorFoundation/overlay/OverlayCollector.swift"
    },
    "js": {
     "status": "ok",
@@ -57,7 +57,7 @@
    },
    "ios": {
     "status": "pending",
-    "file": "ios-sdk-core/Sources/MapConductorCore/overlay/MapOverlayScope.swift",
+    "file": "ios-sdk-core/Sources/MapConductorFoundation/overlay/MapOverlayScope.swift",
     "name": "MapOverlayScope",
     "note": "rename to MapViewScope, add buildRegistry (step 3)"
    },
@@ -82,7 +82,7 @@
    },
    "ios": {
     "status": "ok",
-    "file": "ios-sdk-core/Sources/MapConductorCore/overlay/OwnedOverlays.swift",
+    "file": "ios-sdk-core/Sources/MapConductorFoundation/overlay/OwnedOverlays.swift",
     "note": "not yet used by the content path: MapViewContent still goes to the collectors as it is, so a new object with the same id replaces the old one (step 3c, with MapViewBinder)"
    },
    "js": {
@@ -106,7 +106,7 @@
    },
    "ios": {
     "status": "ok",
-    "file": "ios-sdk-core/Sources/MapConductorCore/marker/SyncMarkerState.swift"
+    "file": "ios-sdk-core/Sources/MapConductorFoundation/marker/SyncMarkerState.swift"
    },
    "js": {
     "status": "ok",
@@ -127,7 +127,7 @@
    },
    "ios": {
     "status": "ok",
-    "file": "ios-sdk-core/Sources/MapConductorCore/circle/SyncCircleState.swift"
+    "file": "ios-sdk-core/Sources/MapConductorFoundation/circle/SyncCircleState.swift"
    },
    "js": {
     "status": "ok",
@@ -148,7 +148,7 @@
    },
    "ios": {
     "status": "ok",
-    "file": "ios-sdk-core/Sources/MapConductorCore/polyline/SyncPolylineState.swift"
+    "file": "ios-sdk-core/Sources/MapConductorFoundation/polyline/SyncPolylineState.swift"
    },
    "js": {
     "status": "ok",
@@ -169,7 +169,7 @@
    },
    "ios": {
     "status": "ok",
-    "file": "ios-sdk-core/Sources/MapConductorCore/polygon/SyncPolygonState.swift"
+    "file": "ios-sdk-core/Sources/MapConductorFoundation/polygon/SyncPolygonState.swift"
    },
    "js": {
     "status": "ok",
@@ -190,7 +190,7 @@
    },
    "ios": {
     "status": "ok",
-    "file": "ios-sdk-core/Sources/MapConductorCore/overlay/AddProgress.swift"
+    "file": "ios-sdk-core/Sources/MapConductorFoundation/overlay/AddProgress.swift"
    },
    "js": {
     "status": "ok",
@@ -212,7 +212,7 @@
    },
    "ios": {
     "status": "ok",
-    "file": "ios-sdk-core/Sources/MapConductorCore/overlay/OverlayAddedTracker.swift"
+    "file": "ios-sdk-core/Sources/MapConductorFoundation/overlay/OverlayAddedTracker.swift"
    },
    "js": {
     "status": "ok",
@@ -236,7 +236,7 @@
    },
    "ios": {
     "status": "ok",
-    "file": "ios-sdk-core/Sources/MapConductorCore/marker/MarkerAnimationOverlayCoordinator.swift"
+    "file": "ios-sdk-core/Sources/MapConductorFoundation/marker/MarkerAnimationOverlayCoordinator.swift"
    },
    "js": {
     "status": "ok",
@@ -258,7 +258,7 @@
    },
    "ios": {
     "status": "ok",
-    "file": "ios-sdk-core/Sources/MapConductorCore/marker/MarkerAnimationOverlayCoordinator.swift"
+    "file": "ios-sdk-core/Sources/MapConductorFoundation/marker/MarkerAnimationOverlayCoordinator.swift"
    },
    "js": {
     "status": "ok",
@@ -302,7 +302,7 @@
    },
    "ios": {
     "status": "ok",
-    "file": "ios-sdk-core/Sources/MapConductorCore/map/AttributionRule.swift"
+    "file": "ios-sdk-core/Sources/MapConductorFoundation/map/AttributionRule.swift"
    },
    "js": {
     "status": "ok",
@@ -324,7 +324,7 @@
    },
    "ios": {
     "status": "ok",
-    "file": "ios-sdk-core/Sources/MapConductorCore/map/AttributionRule.swift"
+    "file": "ios-sdk-core/Sources/MapConductorFoundation/map/AttributionRule.swift"
    },
    "js": {
     "status": "ok",
@@ -346,7 +346,7 @@
    },
    "ios": {
     "status": "ok",
-    "file": "ios-sdk-core/Sources/MapConductorCore/polygon/PolygonUnion.swift"
+    "file": "ios-sdk-core/Sources/MapConductorFoundation/polygon/PolygonUnion.swift"
    },
    "js": {
     "status": "ok",
@@ -368,7 +368,7 @@
    },
    "ios": {
     "status": "ok",
-    "file": "ios-sdk-core/Sources/MapConductorCore/rectangle/RectanglePolygon.swift"
+    "file": "ios-sdk-core/Sources/MapConductorFoundation/rectangle/RectanglePolygon.swift"
    },
    "js": {
     "status": "ok",
@@ -390,7 +390,7 @@
    },
    "ios": {
     "status": "ok",
-    "file": "ios-sdk-core/Sources/MapConductorCore/marker/MarkerIconExtent.swift"
+    "file": "ios-sdk-core/Sources/MapConductorFoundation/marker/MarkerIconExtent.swift"
    },
    "js": {
     "status": "ok",
@@ -437,7 +437,7 @@
    },
    "ios": {
     "status": "ok",
-    "file": "ios-sdk-core/Sources/MapConductorCore/info/InfoBubbleOffset.swift"
+    "file": "ios-sdk-core/Sources/MapConductorFoundation/info/InfoBubbleOffset.swift"
    },
    "js": {
     "status": "ok",
@@ -459,7 +459,7 @@
    },
    "ios": {
     "status": "ok",
-    "file": "ios-sdk-core/Sources/MapConductorCore/map/ScreenProjectionRequirement.swift"
+    "file": "ios-sdk-core/Sources/MapConductorFoundation/map/ScreenProjectionRequirement.swift"
    },
    "js": {
     "status": "ok",
@@ -481,7 +481,7 @@
    },
    "ios": {
     "status": "ok",
-    "file": "ios-sdk-core/Sources/MapConductorCore/marker/MarkerRenderingSupport.swift"
+    "file": "ios-sdk-core/Sources/MapConductorFoundation/marker/MarkerRenderingSupport.swift"
    },
    "js": {
     "status": "ok",

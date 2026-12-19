@@ -137,14 +137,21 @@ android-sdk / ios-sdk / flutter-sdk / JS（js-sdk-core + React / Vue / Astro）�
         写しは StateMutationSignal.silently の中で行い、値が同じフィールドは書かない（iOS の円は書いただけで
         revision が進み描き直しになるため）。同じ配列（SwiftUI が毎フレーム返す）は走査しない。
         OwnedOverlays はまだ content の経路に入っていない（3c で Binder と一緒に）。
-  - [ ] 3b. MapConductorCore を UI 非依存部分と SwiftUI 層に分ける。SwiftUI を import しているのは 10 ファイル
-        （DSL の Marker / Circle ... / Markers ...、MapViewContent・ビルダー、MapViewBase・MapViewCoordinatorBase、
-        InfoBubbleOverlayCoordinator・DefaultInfoBubbleView、MapAttributionOverlay、MapViewStyleHost）。
-        core 側から SwiftUI 層への依存は 3 つだけ: OnMapEventHandler / OnCameraMoveHandler の型別名、
-        RasterLayerMounting、AddProgressHost.sync(content:)。InfoBubbleEntry はこのとき core に置く
-        （吹き出しの中身は UI 層の値、配置と表示の管理は core）。
-        サンプルの 213 ファイルと拡張モジュールは MapConductorCore だけを import して DSL を使っているので、
-        モジュール名の決め方が互換性を左右する（ユーザーに確認する）。
+  - [x] 3b. MapConductorCore を UI 非依存部分と SwiftUI 層に分ける（2026-12-20、ios-sdk-core#67）。
+        **MapConductorFoundation**（UI 非依存、名前は仮）・**MapConductorSwiftUI**（DSL・MapViewContent・MapViewBase・
+        吹き出しのビューとコーディネータ・MapAttributionOverlay・MapViewStyleApplier）・**MapConductorCore**
+        （2 つを `@_spi(MapConductorDriver) @_exported import` で再公開するだけ）。ユーザーの選択で旧 import は
+        全部そのまま通す（サンプル 213 ファイル・拡張・RN はソース変更なし）。MapViewCoordinatorBase は UIKit だけ
+        なので Foundation 側。両モジュールで共有する内部（AddProgressRequest など）は `package`。
+        CocoaPods（RN）は 1 つの MapConductorCore モジュールとして両方をコンパイルする（-package-name を指定）。
+        公開 API は分割前と宣言が完全に一致（モジュール名の接頭辞を除く）。manifest の iOS のパスは
+        `Sources/MapConductorFoundation/`、check は MapConductorSwiftUI を UI 層として扱う。
+        確認: core 610 本・parity 26 本、全 provider / 拡張のスキームとサンプルアプリ全体が無変更でビルド、
+        iPad Pro 11" の UI テストで CameraRestriction 13/13 ほか 24 本通過。落ちた 18 本（MapKit / MapLibre の
+        吹き出し、Google / MapKit / MapLibre / MapTiler / Longdo のタップ）は develop の core でも同じ 18 本が
+        落ちる既存の問題（未調査）。
+        残り: provider と拡張の API ベースライン（`MapConductorCore::X` が `MapConductorFoundation::X` に変わる機械的な差分、
+        CI は core と icons しか見ない）は 3c で各 provider を触るときに一緒に録り直す。InfoBubbleEntry は 3c へ。
   - [ ] 3c. MapViewBinder を core に。MapViewScope（MapOverlayScope の改名、buildRegistry）を通して全種類の
         オーバーレイを渡す。各 *MapHost（12）と RN の MCReactNativeMapViewBase が Binder を呼ぶ。
         content → scope（OwnedOverlays を通す）は SwiftUI 層の 1 か所に。
