@@ -492,7 +492,7 @@
    "android": {
     "status": "ok",
     "file": "android-sdk-core/src/main/java/com/mapconductor/core/map/MapViewBinder.kt",
-    "note": "Compose MapViewBase, Longdo and MapTiler call it; React Native's extension layer (js-sdk-react android) still has its own copy"
+    "note": "Compose MapViewBase, Longdo and MapTiler call it; so does React Native's extension layer (js-sdk-react android, markers = false: RN hands markers to the controller itself)"
    },
    "ios": {
     "status": "pending",

@@ -95,7 +95,10 @@ android-sdk / ios-sdk / flutter-sdk / JS（js-sdk-core + React / Vue / Astro）�
   - [x] 1d. MapViewBinder を core に新設（2026-12-19、branch `refactor/map-view-binder`）。MapViewBase・Longdo・
         MapTiler の 3 か所を置き換えた。既にあったずれ: Longdo / MapTiler はマーカーアニメーションのホストを
         繋いでいなかった（コントローラ側が未対応なので実害は無かった）。
-        残り: RN の NativeExtensionRendering（js-sdk-react/android）。RN の実機確認と一緒に別 PR で。
+        RN の NativeExtensionRendering（js-sdk-react/android）も Binder に（js-sdk-react#33、markers = false。
+        マーカーは RN がコントローラに直接渡す）。Binder は state を持たない形にした（RN には MapViewState が無い）。
+        実機確認で見つかったずれ: react-marker-clustering / heatmap / geojson が Android 1.4.0 を固定していて、
+        MapViewScope の core 移動後は NoSuchMethodError で落ちた。1.5.0 に揃えた（各 PR + react-sdk#134）。
   - [x] 1e. OwnedOverlays + syncXxxState（同一 id は「写す」、2026-12-19、branch `refactor/owned-overlays`）。
         写しは StateMutationSignal.silently の中で行い 1 件ずつは通知しない（一覧をまとめて渡し、描画側が値の
         スナップショットで比べる）。**Android で 26 本すべて実行・一致（保留 0）**。72 万の円の絞り込みも従来どおり。
