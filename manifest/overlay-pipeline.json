@@ -52,9 +52,8 @@
    "kind": "class",
    "summary": "One collector per overlay kind + buildRegistry(). Compose / SwiftUI / React / Vue / Astro / Flutter share it.",
    "android": {
-    "status": "pending",
-    "file": "android-sdk-compose/src/main/java/com/mapconductor/compose/OverlayProvider.kt",
-    "note": "in the compose module; move the class to core (step 1)"
+    "status": "ok",
+    "file": "android-sdk-core/src/main/java/com/mapconductor/core/map/MapViewScope.kt"
    },
    "ios": {
     "status": "pending",
@@ -398,9 +397,8 @@
    "kind": "class",
    "summary": "A bubble on a map: id, position provider, icon, tail offset, content handle.",
    "android": {
-    "status": "pending",
-    "file": "android-sdk-compose/src/main/java/com/mapconductor/compose/info/InfoBubbleEntry.kt",
-    "note": "compose module (step 1)"
+    "status": "ok",
+    "file": "android-sdk-core/src/main/java/com/mapconductor/core/info/InfoBubbleEntry.kt"
    },
    "ios": {
     "status": "pending",
