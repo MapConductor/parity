@@ -20,6 +20,8 @@ export const LAYER_OF = (platform, file) => {
   // MapConductorSwiftUI is the UI layer; a file anywhere else that imports
   // SwiftUI is too, so nothing UI-bound passes as core in MapConductorFoundation.
   if (platform === 'ios') return file.includes('/Sources/MapConductorSwiftUI/') || /import SwiftUI/.test(readFileSync(file, 'utf8')) ? 'ui' : 'core';
+  // flatter-sdk-widgets is the widget layer (android-sdk-compose's counterpart).
+  if (platform === 'flutter') return file.includes('flatter-sdk-widgets/') ? 'ui' : 'core';
   return 'core';
 };
 

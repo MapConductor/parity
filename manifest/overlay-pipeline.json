@@ -290,8 +290,9 @@
     "file": "js-sdk-core/src/marker/MarkerAnimationStore.ts"
    },
    "flutter": {
-    "status": "pending",
-    "note": "each provider's MarkerAnimationLayer holds the running animations and draws them (a store and a widget in one, the same file twice); split when it moves to the SDK's widget layer (step 4c)"
+    "status": "ok",
+    "file": "flatter-sdk-core/lib/src/marker/marker_animation_store.dart",
+    "note": "MapViewScope.markerAnimations, the binder's default animation host; flatter-sdk-widgets' MarkerAnimationLayer shows it. A new animation of a marker finishes the old one first, as on iOS"
    }
   },
   {

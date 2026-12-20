@@ -215,7 +215,32 @@ android-sdk / ios-sdk / flutter-sdk / JS（js-sdk-core + React / Vue / Astro）�
         2 本（既存のスタイル再読み込み + 追加した「書き換えた state が地図に届く・同一 id は写す」）が通過。
         examples-app の多くのページは content を使わずコントローラを直接呼ぶ形のまま（手で updateMarker を
         呼んでいる箇所も、そのページではまだ要る）。
-  - [ ] 4c. 吹き出しの配置・attribution の表示・追加進捗を SDK の widget 層へ（今は examples-app 側）。
+  - [x] 4c. UI 層 `flatter-sdk-widgets` を新設し、吹き出し・attribution の表示・マーカーアニメーションを
+        SDK へ（2026-12-20、flutter-sdk#5、#4 の上）。android-sdk-compose に当たるパッケージで、check の
+        層判定も `flatter-sdk-widgets/` を ui とする。置いたもの: `InfoBubble`（MapLibre から移動）・
+        `scope.infoBubble(marker: / position:)` と `infoBubbleCustom`（Android の InfoBubble / InfoBubbleCustom）・
+        `InfoBubbleLayer`（マーカーに合わせて置く。位置は core の infoBubbleOffset）・`MapAttributionOverlay`
+        （右下の帯。HTML はタグを外した文字）・`MarkerAnimationLayer`（描くだけ）。core には
+        `MarkerAnimationStore`（MapViewScope.markerAnimations、Binder の既定のアニメーション先。同じマーカーの
+        新しいアニメーションは古いものを終えてから、iOS と同じ）と `InfoBubbleHost`（iOS と同じ 4 メソッド）。
+        Binder は content の吹き出しを host に渡し、マーカーがその場で動いたら位置を直させる（iOS の
+        followedByBubbles）。カメラが動いたら地図ビューが updateAllLayouts。各 provider に同じファイルとして
+        2 つあった MarkerAnimationLayer は 1 つに。**Flutter は 23 部品すべて ok**。
+        Binder の描画の条件を 4b から変えた: 「content が一度も走っていない間は描かない」→「content が一度も
+        宣言していない種類は描かない」。マーカーをコントローラへ直接渡すページ（データ系・図形のクリック）が
+        吹き出しだけを content で宣言すると、空のマーカー一覧がページのマーカーを消すため。一度宣言した種類は
+        content が持つ（宣言しなくなれば消える）。
+        examples-app の吹き出しはすべて SDK のものに（ピン・図形のクリック・データの詳細・店舗地図・郵便局
+        クラスタ）。自前の画面座標計算（`_BubbleLayout`）は削除。吹き出しは次の content の実行で出入りする
+        ので、選んでから表示まで 35〜63 ms（2〜4 フレーム、実機）。以前は setState と同じフレームだった。
+        確認: core 495 本・widgets 5・MapLibre 20・Google 17・クラスタリング 15、analyze 問題なし。実機
+        （Lenovo TB520FU）で examples-app の catalog が MapLibre・Google とも 44/44、MapLibre の example の
+        統合テスト 3 本（追加:「吹き出しはその場で動いたマーカーとカメラに付いていく」）が通過。
+        まだ manifest に UI 層の部品は無い（吹き出しの層・attribution の帯・アニメーションの層）。足すなら
+        4 プラットフォームの UI 層のファイルを並べてから。
+  - [ ] 4d. 追加進捗（onAddStart / onAddProgress / onAddEnd）を Flutter の content に。AddProgressTracker は
+        core にあるがどの経路にも入っていない。iOS の AddProgressHost（content の一括オーバーレイごとに
+        tracker を持つ）と同じ形で Binder から。
 
 ## 調査結果（2026-12-19）
 
