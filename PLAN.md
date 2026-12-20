@@ -238,9 +238,23 @@ android-sdk / ios-sdk / flutter-sdk / JS（js-sdk-core + React / Vue / Astro）�
         統合テスト 3 本（追加:「吹き出しはその場で動いたマーカーとカメラに付いていく」）が通過。
         まだ manifest に UI 層の部品は無い（吹き出しの層・attribution の帯・アニメーションの層）。足すなら
         4 プラットフォームの UI 層のファイルを並べてから。
-  - [ ] 4d. 追加進捗（onAddStart / onAddProgress / onAddEnd）を Flutter の content に。AddProgressTracker は
+  - [x] 4d. 追加進捗（onAddStart / onAddProgress / onAddEnd）を Flutter の content に。AddProgressTracker は
         core にあるがどの経路にも入っていない。iOS の AddProgressHost（content の一括オーバーレイごとに
         tracker を持つ）と同じ形で Binder から。
+        → `scope.markers / circles / polylines / polygons / rectangles(states, onAddStart:, onAddProgress:,
+        onAddEnd:, progressKey:)`（Android の `Markers(states, onAddStart = …)` と同じ引数）。core に
+        `AddProgressHost`（iOS と同じ役割）を置き、scope が持つ。Binder は content の実行ごとに、宣言を
+        地図へ渡す側のオブジェクト（同一 id は最初のもの）に置き換えてから host に渡し、そのあとで
+        コレクタへ渡す。地図が描画中のタイルは bind の間だけ見る。コレクションの区別は種類ごとの宣言順
+        （iOS は書いた行、Android は composition の位置）で、順が変わるなら `progressKey`。
+        Flutter の content は再構築のたびに走るので、同じオブジェクトで値の写しも無い実行は渡しとみなさない
+        （Android は一覧が変わったときだけ LaunchedEffect が走るのと同じ結果）。
+        クラスタグループの中の `markers` も Android と同じく受け付けるが、Android と同じくグループの描画は
+        onAdded を出さないので onAddEnd が来ない（両方に残る既存の欠け）。
+        確認: core 499 本（Binder の追加進捗 4 本を追加）・widgets 5・MapLibre 20・Google 17・クラスタリング 15、
+        analyze 問題なし。実機（Lenovo TB520FU）で MapLibre の example の統合テスト 4 本（追加: 円 300 と
+        マーカー 30 の start/end、同じ値の再構築では何も呼ばない、増えた分だけ数える）と、examples-app の
+        catalog が MapLibre・Google とも 44/44。
 
 ## 調査結果（2026-12-19）
 
@@ -249,6 +263,6 @@ android-sdk / ios-sdk / flutter-sdk / JS（js-sdk-core + React / Vue / Astro）�
 | UI 非依存の core | android-sdk-core | js-sdk-core | MapConductorCore に SwiftUI が混在（10 ファイル） | Android core の Dart 移植 |
 | UI 層 | android-sdk-compose 1 つ | React / Vue / Astro で 3 重 | core に同居 | 一部。吹き出し配置は example 側 |
 | 地図との接続 | MapViewBase 1 か所（Longdo / MapTiler は自前） | 15 provider × 3 系統の View | 各 *MapHost（490〜990 行） | provider 2 つで別々 |
-| 追加進捗 | compose 層 | UI 層に 3 重 | core | 無い |
+| 追加進捗 | compose 層 | UI 層に 3 重 | core | 無い（→ 4d で core の AddProgressHost） |
 | attribution の表示 | あり | 3 重 | あり | 規則の解決だけ |
 | 同一 id | 差し替え | 最初を残して写す | 差し替え | 最後が勝つ |
