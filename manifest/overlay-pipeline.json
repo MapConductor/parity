@@ -89,8 +89,8 @@
     "note": "takes the collector and hands it the difference itself (Android returns the change for the Compose flow to merge)"
    },
    "flutter": {
-    "status": "pending",
-    "note": "last value wins (step 4)"
+    "status": "ok",
+    "file": "flatter-sdk-core/lib/src/owned_overlays.dart"
    }
   },
   {
@@ -111,7 +111,8 @@
     "file": "js-sdk-core/src/marker/SyncMarkerState.ts"
    },
    "flutter": {
-    "status": "pending"
+    "status": "ok",
+    "file": "flatter-sdk-core/lib/src/marker/sync_marker_state.dart"
    }
   },
   {
@@ -132,7 +133,8 @@
     "file": "js-sdk-core/src/circle/SyncCircleState.ts"
    },
    "flutter": {
-    "status": "pending"
+    "status": "ok",
+    "file": "flatter-sdk-core/lib/src/circle/sync_circle_state.dart"
    }
   },
   {
@@ -153,7 +155,8 @@
     "file": "js-sdk-core/src/polyline/SyncPolylineState.ts"
    },
    "flutter": {
-    "status": "pending"
+    "status": "ok",
+    "file": "flatter-sdk-core/lib/src/polyline/sync_polyline_state.dart"
    }
   },
   {
@@ -174,7 +177,8 @@
     "file": "js-sdk-core/src/polygon/SyncPolygonState.ts"
    },
    "flutter": {
-    "status": "pending"
+    "status": "ok",
+    "file": "flatter-sdk-core/lib/src/polygon/sync_polygon_state.dart"
    }
   },
   {
@@ -195,8 +199,8 @@
     "file": "js-sdk-core/src/overlay/AddProgress.ts"
    },
    "flutter": {
-    "status": "pending",
-    "note": "absent (step 4)"
+    "status": "ok",
+    "file": "flatter-sdk-core/lib/src/add_progress.dart"
    }
   },
   {
@@ -422,8 +426,8 @@
     "note": "js-sdk-react / js-sdk-vue / astro-sdk extend it with their own content type"
    },
    "flutter": {
-    "status": "pending",
-    "note": "step 4"
+    "status": "ok",
+    "file": "flatter-sdk-core/lib/src/info/info_bubble_entry.dart"
    }
   },
   {
@@ -444,8 +448,8 @@
     "file": "js-sdk-core/src/info/InfoBubbleOffset.ts"
    },
    "flutter": {
-    "status": "pending",
-    "note": "in examples-app (step 4)"
+    "status": "ok",
+    "file": "flatter-sdk-core/lib/src/info/info_bubble_offset.dart"
    }
   },
   {
