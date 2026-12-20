@@ -35,7 +35,7 @@
    },
    "ios": {
     "status": "pending",
-    "note": "MapViewBinder binds each kind to its controller directly (OverlaySink); a registry comes if a kind needs more than one renderer (step 3d)"
+    "note": "MapViewBinder binds each kind to its controller directly (OverlaySink): on iOS every kind has one renderer, so there is nothing for a registry to add. Comes if a kind needs more than one."
    },
    "js": {
     "status": "ok",
@@ -58,7 +58,7 @@
    "ios": {
     "status": "ok",
     "file": "ios-sdk-core/Sources/MapConductorFoundation/map/MapViewScope.swift",
-    "note": "collectors only; info bubbles, marker animations and tiling options still go from the content to each host (step 3d)"
+    "note": "tiling options are plain values set by apply(content), not flows; infoBubbles holds InfoBubbleEntry (SPI)"
    },
    "js": {
     "status": "ok",
@@ -277,8 +277,9 @@
     "note": "MapViewScope.markerAnimationFlow in compose (step 1)"
    },
    "ios": {
-    "status": "pending",
-    "note": "inside MarkerAnimationOverlayCoordinator (step 3)"
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorFoundation/marker/MarkerAnimationStore.swift",
+    "note": "MapViewScope.markerAnimations; MarkerAnimationOverlayCoordinator shows it. A new animation of a marker finishes the old one first (its onFinished shows the native marker again)"
    },
    "js": {
     "status": "ok",
@@ -411,8 +412,9 @@
     "file": "android-sdk-core/src/main/java/com/mapconductor/core/info/InfoBubbleEntry.kt"
    },
    "ios": {
-    "status": "pending",
-    "note": "absent as a type; coordinator keeps its own (step 3)"
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorFoundation/info/InfoBubbleEntry.swift",
+    "note": "keeps the marker (a bubble at a position gets a marker of its own) and useIconMetrics instead of a position provider and icon; shown through InfoBubbleHost (the SwiftUI layer's InfoBubbleOverlayCoordinator)"
    },
    "js": {
     "status": "ok",
@@ -503,7 +505,7 @@
    "ios": {
     "status": "ok",
     "file": "ios-sdk-core/Sources/MapConductorFoundation/map/MapViewBinder.swift",
-    "note": "binds each kind to its controller (OverlaySink) instead of a MapOverlayRegistry; the SwiftUI layer's apply(content) feeds it. Markers stay on each host's syncMarkers except OpenMobileMaps, and ground images on MapLibre / Mapbox / Mappls / MapTiler (step 3d). The marker animation host and info bubbles are still set up by each host."
+    "note": "binds each kind to its controller (OverlaySink) instead of a MapOverlayRegistry; the SwiftUI layer's apply(content) feeds it. All twelve hosts route every kind through the collectors, and hand it their InfoBubbleHost and their marker renderer's animation host. Longdo's DOM markers take the list from the collector and their in-place changes through their own subscriptions. No destroy(): each host's unbind() tears its controllers down after unbindOverlays()."
    },
    "js": {
     "status": "ok",
