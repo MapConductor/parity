@@ -124,7 +124,7 @@ android-sdk / ios-sdk / flutter-sdk / JS（js-sdk-core + React / Vue / Astro）�
         見つかったずれ: Astro の sync だけ中心・点列を値で比べていた → core をそれに揃えた（同じ値で作り直した
         一覧は描き直さない）。Astro にも 2a（core の部品へ置き換え）を適用。
         既存の問題（develop でも同じ）: React の ArcGIS 3D の複数吹き出しで Scheduler 例外、Cesium のラスターで 404。
-- [ ] 3. iOS: MapConductorCore を分ける。各 *MapHost の接続を Binder へ。スコープを通すオーバーレイの種類を
+- [x] 3. iOS: MapConductorCore を分ける。各 *MapHost の接続を Binder へ。スコープを通すオーバーレイの種類を
        全 provider で揃える（いま MapLibre はマーカーと地表画像を通していない）。
        iOS は SwiftUI がカメラのフレームごとに MapViewContent（値）を組み直し、各 MapHost の updateContent が
        種類ごとの全件をコレクタへ渡す。Android / JS の「コンポーネントが自分の分をコレクタへ足す」とは前提が
@@ -161,18 +161,29 @@ android-sdk / ios-sdk / flutter-sdk / JS（js-sdk-core + React / Vue / Astro）�
         bindOverlayCollector + 種類ごとの sync をやめて Binder を呼ぶ。RN の iOS は各ホストの updateContent を
         呼ぶだけなので変更なし。
         既にあったずれ: HERE だけシーン再読み込みでコレクタを空にしていた（そのまま scope.clear に）、
-        テンプレートは unbind でコレクタを放していなかった（Binder で放す）、テンプレートは @_spi 無しで
-        import していた。
+        テンプレートは @_spi 無しで import していた。
         確認: core 614 本（Binder 4 本を追加）・parity 26 本、全 provider がビルド、iPad の UI テスト 59 本が
         3b と 1 本ずつ同じ結果（39 通過・2 スキップ、落ちる 18 本は develop と同じ）。
         provider と拡張の API ベースラインを録り直した（モジュール名の接頭辞だけ。geojson / kml は古い
         コンパイラの表記 `Swift.Int` も）。
         テンプレートの PR は単体 CI が赤になる: 単体ビルドは GitHub の core 1.5.0 を引き、MapViewBinder が
         まだ無い。core のリリース後に通る（マージはユーザー判断）。
-  - [ ] 3d. マーカーと地表画像も全 provider でコレクタを通す（いまマーカーは OpenMobileMaps 以外が各自の
-        syncMarkers、地表画像は MapLibre / Mapbox / Mappls / MapTiler が自前の sync）。マーカーアニメーションの
-        ホストと吹き出し（InfoBubbleEntry を core へ）も Binder に。MapViewScope に吹き出し・アニメーション・
-        タイル設定を持たせて Android の形に。
+  - [x] 3d. マーカー・地表画像・吹き出し・マーカーアニメーションも Binder に（2026-12-20、ios-sdk-core#69 +
+        ios-for-* 12 本の PR）。全ホストで全種類がコレクタを通る（各自の syncMarkers / syncGroundImages と
+        マーカーごとの購読は削除）。MapViewScope が吹き出し（`infoBubbles`、InfoBubbleEntry）・実行中の
+        マーカーアニメーション（`markerAnimations`、MarkerAnimationStore）・タイル設定を持つ。ホストは画面に
+        出す部品（InfoBubbleOverlayCoordinator / MarkerAnimationOverlayCoordinator、投影が要る）を作って
+        Binder に渡すだけ。マーカーがその場で変わると Binder が吹き出しを追従させる（js の onMarkerUpdated）。
+        **iOS は 23 部品中 22 が ok**。MapOverlayRegistry は iOS では 1 種類 1 描画先なので要らない（pending のまま）。
+        Longdo の DOM マーカーは一覧だけコレクタから受け取り、その場の変更は自前の購読で拾う。
+        ArcGIS 3D はクラスタリング接続中に通常のマーカーを空にする挙動を sink に残した。
+        既にあったずれ: Mapbox だけ吹き出しのコードを独自に持っていて core とずれていた（投影の可否を見ない、
+        配置前に原点に出る）→ core のコーディネータに置き換え。HERE のシーン再読み込み後は同じマーカー一覧が
+        門番に弾かれて描き直されていなかったと思われる → `forgetHandedContent()`。テンプレートは unbind で
+        Binder を放していなかった（3c の記述は誤りで、ここで入れた）。
+        確認: core 618 本・provider テスト（MapLibre 26・MapTiler 12・Mapbox 10・テンプレート 11）・parity、
+        全 provider がビルド、iPad の UI テスト 68 本（3c と共通の 57 本は 1 本ずつ同じ結果。追加した吹き出し・
+        Longdo のドラッグ・スタイル再読み込みの 11 本はすべて通過。落ちる 18 本は develop と同じ）。
 - [ ] 4. Flutter: 同じ構造で欠けを埋める（追加進捗、attribution 表示、吹き出し配置を SDK へ、同一 id の扱い）。
 
 ## 調査結果（2026-12-19）
