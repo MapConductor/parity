@@ -195,8 +195,26 @@ android-sdk / ios-sdk / flutter-sdk / JS（js-sdk-core + React / Vue / Astro）�
         StateMutationSignal.silently の中で（Android と同じ）。**Flutter で 26 本すべて実行・一致（保留 0）**。
         これで vectors は 4 プラットフォームすべてで全件実行。core のテスト 475 本通過。
         まだどの経路にも入っていない（4b で）。
-  - [ ] 4b. MapViewScope をコレクタを持つ形に、MapViewBinder を core に。MapLibre / Google の地図ビューと
-        クラスタリングが Binder を呼ぶ。state の書き換えが地図に届く、同一 id は「写す」。
+  - [x] 4b. MapViewScope をコレクタを持つ形に、MapViewBinder を core に（2026-12-20、flutter-sdk#4、#3 の上）。
+        MapViewScope は Android と同じく種類ごとのコレクタ + buildRegistry を持ち、content の受け手
+        （scope.marker(...)）も兼ねる（Compose の MapViewScope と同じ）。provider の MapLibreMapViewScope /
+        GoogleMapViewScope はその空の派生。`MapViewBinder.applyContent` が content を走らせ、マーカー・円・
+        線・多角形を OwnedOverlays に通してコレクタへ（iOS の apply(content)）。bindOverlays は Android と同じく
+        registry の各オーバーレイを描き、その場の変更を updateXxx へ送る。**state を書き換えると地図に届く
+        （以前は届かず、アプリが updateMarker を呼んでいた）。同一 id は「写す」。** クラスタのグループの
+        マーカーも OwnedOverlays に。Flutter は 23 部品中 22 が ok（MarkerAnimationStore は 4c）。
+        Dart で足したもの: StateMutationSignal.silently が「何か書いたか」を返し、OwnedOverlaysChange.copied に
+        値が変わった state を入れる。Flutter の content は再構築のたびに同じ値の新しいオブジェクトを作るので、
+        写しただけで渡し直すとクラスタが再クラスタ → デバッグ用の外周 → 再構築と回り続けた（単体テストで発見）。
+        Binder の描画の条件（どれも実機で見つかった）: 一度も content が走っていない間は描かない（content を
+        使わずコントローラへ直接渡すページのマーカーを、空の描画が消していた。Google の catalog 9 ページ）。
+        繋ぎ直しで最後に描いた値は描き直さない（スタイル再読み込みでコントローラが戻したものを消していた）。
+        applyContent は描き終わるまで待つ（onMapReady の時点で content が地図にある、以前と同じ）。
+        確認: core 487 本・MapLibre 21・Google 17・クラスタリング 15、analyze 問題なし。実機（Lenovo TB520FU）で
+        examples-app の catalog が MapLibre・Google とも 44/44（main と同じ）、MapLibre の example の統合テスト
+        2 本（既存のスタイル再読み込み + 追加した「書き換えた state が地図に届く・同一 id は写す」）が通過。
+        examples-app の多くのページは content を使わずコントローラを直接呼ぶ形のまま（手で updateMarker を
+        呼んでいる箇所も、そのページではまだ要る）。
   - [ ] 4c. 吹き出しの配置・attribution の表示・追加進捗を SDK の widget 層へ（今は examples-app 側）。
 
 ## 調査結果（2026-12-19）

@@ -65,9 +65,9 @@
     "file": "js-sdk-core/src/map/MapViewScope.ts"
    },
    "flutter": {
-    "status": "pending",
+    "status": "ok",
     "file": "flatter-sdk-core/lib/src/map/map_view_scope.dart",
-    "note": "an interface of list-building methods, not collectors (step 4)"
+    "note": "also the receiver of a map view's content (scope.marker(...)), as Compose's MapViewScope; MapViewBinder.applyContent hands what a run declared to the collectors"
    }
   },
   {
@@ -291,7 +291,7 @@
    },
    "flutter": {
     "status": "pending",
-    "note": "step 4"
+    "note": "each provider's MarkerAnimationLayer holds the running animations and draws them (a store and a widget in one, the same file twice); split when it moves to the SDK's widget layer (step 4c)"
    }
   },
   {
@@ -517,8 +517,9 @@
     "note": "react-for-* / vue-for-* views, astro-sdk's MapViewElement and React Native's NativeMapViewHost call it. No destroy(): in JS the provider object owns the controller and tears it down; views call unbindOverlays() first. Hooks onMarkerUpdated / onRasterLayerUpdated stand in for Compose recomposition."
    },
    "flutter": {
-    "status": "pending",
-    "note": "new (step 4)"
+    "status": "ok",
+    "file": "flatter-sdk-core/lib/src/map/map_view_binder.dart",
+    "note": "applyContent runs the content and routes markers / circles / polylines / polygons through OwnedOverlays (iOS apply(content))"
    }
   }
  ]
