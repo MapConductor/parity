@@ -185,6 +185,19 @@ android-sdk / ios-sdk / flutter-sdk / JS（js-sdk-core + React / Vue / Astro）�
         全 provider がビルド、iPad の UI テスト 68 本（3c と共通の 57 本は 1 本ずつ同じ結果。追加した吹き出し・
         Longdo のドラッグ・スタイル再読み込みの 11 本はすべて通過。落ちる 18 本は develop と同じ）。
 - [ ] 4. Flutter: 同じ構造で欠けを埋める（追加進捗、attribution 表示、吹き出し配置を SDK へ、同一 id の扱い）。
+       Flutter も iOS と同じく、地図ビューが再構築のたびに content を走らせて種類ごとの全件を渡す。
+       調べて分かったこと（2026-12-20）: provider の地図ビュー（MapLibre / Google）は全件をコントローラの
+       compositionXxx へ直接渡していて、コレクタ・MarkerOverlay などの Android 移植は使われていない。
+       そのため state を書き換えても地図に届かない（examples-app は controller.updateMarker を手で呼んでいる）。
+  - [x] 4a. UI 非依存の部品を core へ（2026-12-20、flutter-sdk#3）。OwnedOverlays・syncXxxState 4 つ・
+        AddProgressTracker・infoBubbleOffset・InfoBubbleEntry。置き場所は Android のファイル対応どおり
+        （`lib/src/owned_overlays.dart`、`lib/src/add_progress.dart`、`lib/src/info/`）。写しは
+        StateMutationSignal.silently の中で（Android と同じ）。**Flutter で 26 本すべて実行・一致（保留 0）**。
+        これで vectors は 4 プラットフォームすべてで全件実行。core のテスト 475 本通過。
+        まだどの経路にも入っていない（4b で）。
+  - [ ] 4b. MapViewScope をコレクタを持つ形に、MapViewBinder を core に。MapLibre / Google の地図ビューと
+        クラスタリングが Binder を呼ぶ。state の書き換えが地図に届く、同一 id は「写す」。
+  - [ ] 4c. 吹き出しの配置・attribution の表示・追加進捗を SDK の widget 層へ（今は examples-app 側）。
 
 ## 調査結果（2026-12-19）
 
