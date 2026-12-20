@@ -275,6 +275,13 @@ android-sdk / ios-sdk / flutter-sdk / JS（js-sdk-core + React / Vue / Astro）�
           android-sdk-core#77・js-sdk-core#71・flutter-sdk#8。iOS はグループの中で追加進捗を宣言する API が無い。
           確認: Flutter の実機統合テスト（クラスタグループ内 400 件、MapLibre）が修正前は `start 400` で止まり、
           修正後は `end 400` まで通る。
+        - JS の MarkerAnimationStore も同じ規則に（js-sdk-core#72）。各開始に `serial` を振り、React / Vue / Astro の
+          層は id と serial で描き直す（js-sdk-react#36・js-sdk-vue#3・astro-sdk#2）。
+        - **iOS の UI テスト 18 本の既存失敗を解消**。原因は 2 つ: (1) MapKit / MapLibre / MapTiler / Mapbox / Mappls は
+          吹き出しのコンテナを地図ビューの中に置いていて、地図ビューが自分の要素しかアクセシビリティに出さないため
+          吹き出しが VoiceOver にも UI テストにも見えなかった → core の `MapHostView`（地図と吹き出しを兄弟に並べる、
+          Google・TomTom が既にしていた形）を返すように（ios-sdk-core#71 + 各 provider）。(2) サンプルのページから
+          テストが読む識別子が抜けていた（ios-sdk#66）。iPad Pro 11" で 78 本中失敗 0（Longdo の意図したスキップ 2）。
 
 ## 調査結果（2026-12-19）
 
