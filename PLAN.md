@@ -236,8 +236,7 @@ android-sdk / ios-sdk / flutter-sdk / JS（js-sdk-core + React / Vue / Astro）�
         確認: core 495 本・widgets 5・MapLibre 20・Google 17・クラスタリング 15、analyze 問題なし。実機
         （Lenovo TB520FU）で examples-app の catalog が MapLibre・Google とも 44/44、MapLibre の example の
         統合テスト 3 本（追加:「吹き出しはその場で動いたマーカーとカメラに付いていく」）が通過。
-        まだ manifest に UI 層の部品は無い（吹き出しの層・attribution の帯・アニメーションの層）。足すなら
-        4 プラットフォームの UI 層のファイルを並べてから。
+        UI 層の部品は段 5 で manifest に足した。
   - [x] 4d. 追加進捗（onAddStart / onAddProgress / onAddEnd）を Flutter の content に。AddProgressTracker は
         core にあるがどの経路にも入っていない。iOS の AddProgressHost（content の一括オーバーレイごとに
         tracker を持つ）と同じ形で Binder から。
@@ -249,12 +248,33 @@ android-sdk / ios-sdk / flutter-sdk / JS（js-sdk-core + React / Vue / Astro）�
         （iOS は書いた行、Android は composition の位置）で、順が変わるなら `progressKey`。
         Flutter の content は再構築のたびに走るので、同じオブジェクトで値の写しも無い実行は渡しとみなさない
         （Android は一覧が変わったときだけ LaunchedEffect が走るのと同じ結果）。
-        クラスタグループの中の `markers` も Android と同じく受け付けるが、Android と同じくグループの描画は
-        onAdded を出さないので onAddEnd が来ない（両方に残る既存の欠け）。
+        クラスタグループの中の `markers` も Android と同じく受け付ける（onAddEnd が来なかった欠けは段 5 で直した）。
         確認: core 499 本（Binder の追加進捗 4 本を追加）・widgets 5・MapLibre 20・Google 17・クラスタリング 15、
         analyze 問題なし。実機（Lenovo TB520FU）で MapLibre の example の統合テスト 4 本（追加: 円 300 と
         マーカー 30 の start/end、同じ値の再構築では何も呼ばない、増えた分だけ数える）と、examples-app の
         catalog が MapLibre・Google とも 44/44。
+  - [x] 5. 残りの片付け（2026-12-21）。
+        - **manifest に UI 層の部品を足した**（`manifest/ui-layer.json`、layer ui）: InfoBubble・InfoBubbleCustom・
+          DrawInfoBubble・InfoBubbleOverlay・MapAttributionOverlay・MarkerAnimationOverlayLayer。名前は Android の
+          もので、各 UI の流儀で名前が違うところは `name` に書く（iOS の DefaultInfoBubbleView・
+          InfoBubbleOverlayCoordinator、Flutter の infoBubble・InfoBubbleLayer など）。check は Flutter の
+          `flatter-sdk-widgets/lib` と JS の `.tsx` も読む。
+        - iOS の `MarkerAnimationOverlayCoordinator`（UIKit で描くアニメーションの層）が UI 非依存の
+          MapConductorFoundation にあったので MapConductorSwiftUI へ移した（ios-sdk-core#70）。Entry と Host は
+          Foundation の `MarkerAnimationOverlay.swift`（Android・JS と同じファイル名）。`import MapConductorCore`
+          は変わらず全部を持ってくる。
+        - Android に `MarkerAnimationStore` を core に置いた（android-sdk-core#78、段 1 から pending だった）。
+          同じマーカーの新しいアニメーションは古いものを終えてから・遅れて終わった古いものは新しいものを
+          消さない（iOS・Flutter と同じ）。`markerAnimationFlow` は非推奨で残し、compose が store を読むように
+          なったら外す。**manifest は Android 29/29・iOS 28/29（MapOverlayRegistry は意図した pending）・
+          JS 29/29・Flutter 29/29**。
+        - **クラスタグループの中の一括マーカーに onAddEnd が来なかった欠けを直した**（Android・JS・Flutter）。
+          `StrategyMarkerController.add` が、ストラテジが受け取った時点で前回から増えた state を「地図に載った」
+          として報告する（onAdded と OverlayAddedListeners）。クラスタに入ったマーカーは自分の entity を
+          持たず、JS の「onAdd 直後に entity があるもの」も描画が後回しなので拾えていなかった。
+          android-sdk-core#77・js-sdk-core#71・flutter-sdk#8。iOS はグループの中で追加進捗を宣言する API が無い。
+          確認: Flutter の実機統合テスト（クラスタグループ内 400 件、MapLibre）が修正前は `start 400` で止まり、
+          修正後は `end 400` まで通る。
 
 ## 調査結果（2026-12-19）
 
