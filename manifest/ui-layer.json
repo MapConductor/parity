@@ -1,0 +1,155 @@
+{
+ "$comment": "The UI layer's parts on every platform: Compose (android-sdk-compose), SwiftUI (MapConductorSwiftUI), React (js-sdk-react; Vue and Astro follow it) and Flutter widgets (flatter-sdk-widgets). Same rules as overlay-pipeline.json, with layer ui: the file must be in the platform's UI layer. Android's name is the unit's name; a platform whose idiom names it otherwise says so in name.",
+ "units": [
+  {
+   "name": "InfoBubble",
+   "layer": "ui",
+   "kind": "function",
+   "summary": "Declares an info bubble in a map's content, at a marker (or, on the platforms with that overload, at a position).",
+   "android": {
+    "status": "ok",
+    "file": "android-sdk-compose/src/main/java/com/mapconductor/compose/info/InfoBubbleCompose.kt",
+    "note": "MapViewScope.InfoBubble(marker = ...) and InfoBubble(position = ...)"
+   },
+   "ios": {
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorSwiftUI/MapMarkerItems.swift",
+    "note": "a MapViewContent item (struct), as the other SwiftUI declarations"
+   },
+   "js": {
+    "status": "ok",
+    "file": "js-sdk-react/src/info/InfoBubble.tsx"
+   },
+   "flutter": {
+    "status": "ok",
+    "file": "flatter-sdk-widgets/lib/src/info/info_bubble_scope.dart",
+    "name": "infoBubble",
+    "note": "scope.infoBubble(marker: ...) / infoBubble(position: ...): Dart has no overloads, so one function; a position bubble's id comes from its point, since content runs on every rebuild"
+   }
+  },
+  {
+   "name": "InfoBubbleCustom",
+   "layer": "ui",
+   "kind": "function",
+   "summary": "Declares a marker's info bubble whose whole look the app draws (no default bubble shape).",
+   "android": {
+    "status": "ok",
+    "file": "android-sdk-compose/src/main/java/com/mapconductor/compose/info/InfoBubbleCompose.kt"
+   },
+   "ios": {
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorSwiftUI/MapMarkerItems.swift"
+   },
+   "js": {
+    "status": "ok",
+    "file": "js-sdk-react/src/info/InfoBubble.tsx"
+   },
+   "flutter": {
+    "status": "ok",
+    "file": "flatter-sdk-widgets/lib/src/info/info_bubble_scope.dart",
+    "name": "infoBubbleCustom"
+   }
+  },
+  {
+   "name": "DrawInfoBubble",
+   "layer": "ui",
+   "kind": "function",
+   "summary": "Draws the default bubble shape (rounded box with a tail) around the bubble's content.",
+   "android": {
+    "status": "ok",
+    "file": "android-sdk-compose/src/main/java/com/mapconductor/compose/info/DrawInfoBubble.kt"
+   },
+   "ios": {
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorSwiftUI/info/InfoBubbleView.swift",
+    "name": "DefaultInfoBubbleView"
+   },
+   "js": {
+    "status": "ok",
+    "file": "js-sdk-react/src/info/DrawInfoBubble.tsx"
+   },
+   "flutter": {
+    "status": "ok",
+    "file": "flatter-sdk-widgets/lib/src/info/info_bubble.dart",
+    "name": "InfoBubble",
+    "note": "the widget that draws the shape; declaring one is scope.infoBubble"
+   }
+  },
+  {
+   "name": "InfoBubbleOverlay",
+   "layer": "ui",
+   "kind": "function",
+   "summary": "Places the content's bubbles over the map at their markers' screen positions and keeps them there as the camera and the markers move. MapViewBinder hands it the bubbles (InfoBubbleHost).",
+   "android": {
+    "status": "ok",
+    "file": "android-sdk-compose/src/main/java/com/mapconductor/compose/info/InfoWindowOverlay.kt",
+    "note": "the file keeps its old name"
+   },
+   "ios": {
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorSwiftUI/infobubble/InfoBubbleOverlayCoordinator.swift",
+    "name": "InfoBubbleOverlayCoordinator",
+    "note": "UIKit views over the map view, made by each provider's MapHost"
+   },
+   "js": {
+    "status": "ok",
+    "file": "js-sdk-react/src/info/InfoBubbleOverlay.tsx"
+   },
+   "flutter": {
+    "status": "ok",
+    "file": "flatter-sdk-widgets/lib/src/info/info_bubble_layer.dart",
+    "name": "InfoBubbleLayer",
+    "note": "InfoBubbleLayerHost (same file) is the InfoBubbleHost the binder hands the bubbles to"
+   }
+  },
+  {
+   "name": "MapAttributionOverlay",
+   "layer": "ui",
+   "kind": "function",
+   "summary": "Shows the map's attributions (resolveMapAttributions) in a strip at the bottom right.",
+   "android": {
+    "status": "ok",
+    "file": "android-sdk-compose/src/main/java/com/mapconductor/compose/map/MapAttributionOverlay.kt"
+   },
+   "ios": {
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorSwiftUI/map/MapAttributionOverlay.swift"
+   },
+   "js": {
+    "status": "ok",
+    "file": "js-sdk-react/src/MapAttributionOverlay.tsx"
+   },
+   "flutter": {
+    "status": "ok",
+    "file": "flatter-sdk-widgets/lib/src/map/map_attribution_overlay.dart",
+    "note": "HTML is shown as text with its tags taken out (android renders it in a TextView)"
+   }
+  },
+  {
+   "name": "MarkerAnimationOverlayLayer",
+   "layer": "ui",
+   "kind": "function",
+   "summary": "Shows the running marker animations (Drop / Bounce) in screen space above the map, from MarkerAnimationStore, and calls each one's onFinished when it ends.",
+   "android": {
+    "status": "ok",
+    "file": "android-sdk-compose/src/main/java/com/mapconductor/compose/marker/MarkerAnimationLayer.kt"
+   },
+   "ios": {
+    "status": "ok",
+    "file": "ios-sdk-core/Sources/MapConductorSwiftUI/marker/MarkerAnimationOverlayCoordinator.swift",
+    "name": "MarkerAnimationOverlayCoordinator",
+    "note": "UIKit views over the map view, made by each provider's MapHost"
+   },
+   "js": {
+    "status": "ok",
+    "file": "js-sdk-react/src/marker/MarkerAnimationLayer.tsx",
+    "name": "MarkerAnimationLayer"
+   },
+   "flutter": {
+    "status": "ok",
+    "file": "flatter-sdk-widgets/lib/src/marker/marker_animation_layer.dart",
+    "name": "MarkerAnimationLayer"
+   }
+  }
+ ]
+}

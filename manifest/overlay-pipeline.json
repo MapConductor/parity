@@ -238,7 +238,7 @@
    },
    "ios": {
     "status": "ok",
-    "file": "ios-sdk-core/Sources/MapConductorFoundation/marker/MarkerAnimationOverlayCoordinator.swift"
+    "file": "ios-sdk-core/Sources/MapConductorFoundation/marker/MarkerAnimationOverlay.swift"
    },
    "js": {
     "status": "ok",
@@ -260,7 +260,7 @@
    },
    "ios": {
     "status": "ok",
-    "file": "ios-sdk-core/Sources/MapConductorFoundation/marker/MarkerAnimationOverlayCoordinator.swift"
+    "file": "ios-sdk-core/Sources/MapConductorFoundation/marker/MarkerAnimationOverlay.swift"
    },
    "js": {
     "status": "ok",
@@ -277,13 +277,14 @@
    "kind": "class",
    "summary": "The running animation entries of a map (the screen layer draws them).",
    "android": {
-    "status": "pending",
-    "note": "MapViewScope.markerAnimationFlow in compose (step 1)"
+    "status": "ok",
+    "file": "android-sdk-core/src/main/java/com/mapconductor/core/marker/MarkerAnimationStore.kt",
+    "note": "MapViewScope.markerAnimations; MapViewBinder hands it to the renderers. markerAnimationFlow stays, deprecated, as its flow"
    },
    "ios": {
     "status": "ok",
     "file": "ios-sdk-core/Sources/MapConductorFoundation/marker/MarkerAnimationStore.swift",
-    "note": "MapViewScope.markerAnimations; MarkerAnimationOverlayCoordinator shows it. A new animation of a marker finishes the old one first (its onFinished shows the native marker again)"
+    "note": "MapViewScope.markerAnimations; MarkerAnimationOverlayCoordinator (MapConductorSwiftUI) shows it. A new animation of a marker finishes the old one first (its onFinished shows the native marker again)"
    },
    "js": {
     "status": "ok",
