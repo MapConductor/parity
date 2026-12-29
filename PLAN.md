@@ -272,7 +272,7 @@ android-sdk / ios-sdk / flutter-sdk / JS（js-sdk-core + React / Vue / Astro）�
           `StrategyMarkerController.add` が、ストラテジが受け取った時点で前回から増えた state を「地図に載った」
           として報告する（onAdded と OverlayAddedListeners）。クラスタに入ったマーカーは自分の entity を
           持たず、JS の「onAdd 直後に entity があるもの」も描画が後回しなので拾えていなかった。
-          android-sdk-core#77・js-sdk-core#71・flutter-sdk#8。iOS はグループの中で追加進捗を宣言する API が無い。
+          android-sdk-core#77・js-sdk-core#71・flutter-sdk#8。iOS も同じに（2026-12-22、ios-sdk-core#73・ios-marker-clustering#14・ios-sdk#69）: `MarkerClusterGroup` が content の追加進捗の宣言を捨てていたのと、`StrategyMarkerController` が entity のあるものしか報告しなかったのの 2 つ。シミュレータ（MapLibre、郵便局 24,526 件）で修正前は何も来ず、修正後は `start 24526` → `end 24526`。
           確認: Flutter の実機統合テスト（クラスタグループ内 400 件、MapLibre）が修正前は `start 400` で止まり、
           修正後は `end 400` まで通る。
         - JS の MarkerAnimationStore も同じ規則に（js-sdk-core#72）。各開始に `serial` を振り、React / Vue / Astro の
